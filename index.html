@@ -8,10 +8,11 @@
     :root {
       --bg: #070709;
       --surface: #121216;
-      --surface-2: #19191f;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: #f5b400;
-      --accent-text: #111111;
+      --surface-2: #17171d;
+      --border: rgba(245, 180, 0, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --gold: #f5b400;
+      --gold-text: #111111;
       --text: #f5f5f7;
       --muted: #a1a1aa;
     }
@@ -29,55 +30,67 @@
       min-height: 100vh;
     }
 
-    /* Top Bar */
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      height: 56px;
-      background: rgba(7, 7, 9, 0.92);
+      height: 58px;
+      background: rgba(7, 7, 9, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .more-wrap {
-      position: relative;
-    }
-
-    .more-btn {
+    .icon-btn {
       width: 38px;
       height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
       background: var(--surface);
       color: var(--text);
       font-size: 18px;
-      font-weight: 700;
       cursor: pointer;
       display: grid;
       place-items: center;
     }
 
-    .more-menu {
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .crown {
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: -2px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    .right-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown {
       position: absolute;
       right: 0;
       top: 46px;
@@ -89,15 +102,15 @@
       display: none;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      z-index: 40;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+      z-index: 45;
     }
 
-    .more-menu.open {
+    .dropdown.open {
       display: flex;
     }
 
-    .menu-item {
+    .drop-item {
       width: 100%;
       text-align: left;
       background: transparent;
@@ -112,93 +125,148 @@
       display: block;
     }
 
-    .menu-item:hover {
-      background: rgba(255, 255, 255, 0.07);
+    .drop-item:hover {
+      background: rgba(245, 180, 0, 0.12);
     }
 
-    /* Feed Container */
+    /* Search Bar */
+    .search-bar {
+      max-width: 520px;
+      margin: 10px auto 0;
+      padding: 0 12px;
+      display: none;
+    }
+
+    .search-bar.open {
+      display: block;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Feed */
     .feed {
       max-width: 520px;
       margin: 0 auto;
-      padding: 12px 12px 48px;
+      padding: 12px 12px 56px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* Post Card */
-    .post-card {
+    .empty-state {
+      text-align: center;
+      padding: 64px 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Card Style matching reference */
+    .video-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .post-head {
-      padding: 12px 14px 10px;
+      padding: 12px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
-    }
-
-    .post-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--text);
-    }
-
-    .post-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: rgba(245, 180, 0, 0.12);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .post-media {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #17171c;
-      overflow: hidden;
       cursor: pointer;
-      position: relative;
+      transition: border-color 0.2s ease;
     }
 
-    .post-media img {
+    .video-card:hover {
+      border-color: var(--border);
+    }
+
+    .card-top-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .thumb-box {
+      width: 112px;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+      flex-shrink: 0;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .thumb-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .post-footer {
-      padding: 12px 14px;
+    .card-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
     }
 
-    .unlock-btn {
+    .badge-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .video-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(245, 180, 0, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .card-views {
+      font-size: 12px;
+      color: #d4d4d8;
+      margin-top: 2px;
+    }
+
+    .open-btn {
       width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
-      font-weight: 800;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: transparent;
+      color: var(--gold);
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .unlock-btn:hover {
-      filter: brightness(1.05);
-    }
-
-    /* Banner Ad Card inside Feed */
-    .feed-ad {
+    /* Banner Slot */
+    .banner-slot {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 8px 6px 10px;
       display: flex;
@@ -209,11 +277,11 @@
       overflow: hidden;
     }
 
-    .feed-ad-label {
+    .banner-label {
       font-size: 10px;
+      color: var(--muted);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--muted);
     }
 
     .ad-frame {
@@ -224,11 +292,12 @@
       display: block;
     }
 
-    /* Unlock Modal */
-    .modal-backdrop {
+    /* Unlock Modal / View */
+    .unlock-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(5, 5, 8, 0.88);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -236,177 +305,223 @@
       z-index: 60;
     }
 
-    .modal-backdrop.open {
+    .unlock-overlay.open {
       display: flex;
     }
 
-    .modal-box {
+    .unlock-card {
       width: 100%;
       max-width: 380px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
+      position: relative;
       text-align: center;
     }
 
-    .modal-top {
+    .unlock-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .modal-brand {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .modal-brand span {
-      color: var(--accent);
-    }
-
-    .close-btn {
+    .close-x {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       background: var(--surface);
       color: var(--text);
       font-size: 15px;
       cursor: pointer;
     }
 
-    .modal-thumb {
-      width: 140px;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border-radius: 12px;
-      margin: 0 auto 12px;
-      display: block;
+    .lock-hero {
+      position: relative;
+      width: 100%;
+      max-height: 250px;
+      border-radius: 14px;
+      overflow: hidden;
       border: 1px solid var(--border);
+      margin-bottom: 14px;
+      background: var(--surface);
     }
 
-    .modal-title {
-      font-size: 16px;
+    .lock-hero img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      filter: blur(4px) brightness(0.65);
+      display: block;
+    }
+
+    .lock-circle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(18, 18, 22, 0.9);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 0 22px rgba(245, 180, 0, 0.35);
+    }
+
+    .unlock-heading {
+      font-size: 19px;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .modal-note {
+    .unlock-sub {
       font-size: 13px;
       color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .go-btn {
+    .unlock-desc-box {
+      font-size: 12.5px;
+      color: #d4d4d8;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .unlock-cta {
       display: block;
       width: 100%;
       text-decoration: none;
       border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
+      border-radius: 999px;
+      padding: 12px 16px;
+      background: var(--gold);
+      color: var(--gold-text);
+      font-size: 14.5px;
       font-weight: 800;
-      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .views-pill {
+      display: inline-block;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: #d4d4d8;
+      margin-bottom: 10px;
+    }
+
+    .safe-note {
+      font-size: 11.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
 
   <header class="topbar">
-    <a class="brand" href="#">
-      <div>Desire<span>X88</span></div>
+    <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Menu">☰</button>
+
+    <a class="brand-wrap" href="#">
+      <div class="crown">♛</div>
+      <div class="brand-name">Desire<span>X88</span></div>
     </a>
 
-    <div class="more-wrap">
-      <button class="more-btn" id="moreBtn" type="button" aria-label="Menu">⋮</button>
-      <div class="more-menu" id="moreMenu">
-        <a class="menu-item" href="https://t.me/HotAura88" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
-        <a class="menu-item" href="https://t.me/businessId88" target="_blank" rel="noopener noreferrer">Admin Support</a>
-        <button class="menu-item" id="topScrollBtn" type="button">Back to Top</button>
+    <div class="right-actions">
+      <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Search">🔍</button>
+      <div class="dropdown" id="mainDropdown">
+        <a class="drop-item" href="https://t.me/HotAura88" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
+        <a class="drop-item" href="https://t.me/businessId88" target="_blank" rel="noopener noreferrer">Admin Support</a>
+        <button class="drop-item" id="scrollTopBtn" type="button">Back to Top</button>
       </div>
     </div>
   </header>
 
-  <main class="feed" id="feedContainer"></main>
+  <div class="search-bar" id="searchBar">
+    <input class="search-input" id="searchInput" type="text" placeholder="পোস্ট বা টাইটেল খুঁজুন..." />
+  </div>
 
-  <div class="modal-backdrop" id="unlockModal">
-    <div class="modal-box">
-      <div class="modal-top">
-        <div class="modal-brand">Desire<span>X88</span></div>
-        <button class="close-btn" id="closeModalBtn" type="button">✕</button>
+  <main class="feed" id="feedBox"></main>
+
+  <div class="unlock-overlay" id="unlockOverlay">
+    <div class="unlock-card">
+      <div class="unlock-header">
+        <div class="brand-wrap" style="align-items:flex-start;">
+          <div class="crown">♛</div>
+          <div class="brand-name" style="font-size:17px;">Desire<span>X88</span></div>
+        </div>
+        <button class="close-x" id="closeUnlockBtn" type="button">✕</button>
       </div>
-      <img class="modal-thumb" id="modalThumb" src="" alt="" />
-      <div class="modal-title" id="modalTitle"></div>
-      <div class="modal-note">সম্পূর্ণ ভিডিও দেখতে নিচের বাটনে ক্লিক করুন</div>
-      <a class="go-btn" id="modalStepLink" href="#" rel="noopener noreferrer">Unlock Now</a>
+
+      <div class="lock-hero">
+        <img id="modalImg" src="" alt="" />
+        <div class="lock-circle">🔒</div>
+      </div>
+
+      <div class="unlock-heading" id="modalTitle">Unlock This Video</div>
+      <div class="unlock-sub">Watch the full video by unlocking it</div>
+      <div class="unlock-desc-box" id="modalDesc"></div>
+
+      <a class="unlock-cta" id="modalGoLink" href="#" rel="noopener noreferrer">▶ Unlock Now</a>
+      <div class="views-pill" id="modalViews"></div>
+      <div class="safe-note">✓ Safe • Secure • Free</div>
     </div>
   </div>
 
   <script>
-    // প্রতি কয়টা ভিডিওর পর ১টা ব্যানার অ্যাড আসবে (1 দিলে প্রতি ১টার পর, 2 দিলে প্রতি ২টার পর)
+    // প্রতি কয়টা পোস্টের পর ১টা ব্যানার অ্যাড দেখাবে (1 দিলে প্রতি ১টার পর, 2 দিলে প্রতি ২টার পর)
     const AD_EVERY = 2;
 
-    // নতুন ভিডিও যোগ করতে শুধু নিচের POSTS লিস্টে নতুন আইটেম যোগ করুন
-    const POSTS = [
-      {
-        title: "আজকের ভাইরাল ভিডিও ক্লিপ #01",
-        tag: "Video",
-        image: "https://via.placeholder.com/600x750/19191f/f5b400?text=DesireX88+01",
-        step1Url: "https://example.com/step-1-blogger"
-      },
-      {
-        title: "নতুন ট্রেন্ডিং ভিডিও আপডেট #02",
-        tag: "Trending",
-        image: "https://via.placeholder.com/600x750/19191f/f5b400?text=DesireX88+02",
-        step1Url: "https://example.com/step-1-blogger"
-      },
-      {
-        title: "স্পেশাল কালেকশন ভিডিও #03",
-        tag: "Video",
-        image: "https://via.placeholder.com/600x750/19191f/f5b400?text=DesireX88+03",
-        step1Url: "https://example.com/step-1-blogger"
-      },
-      {
-        title: "সবচেয়ে বেশি দেখা ভিডিও #04",
-        tag: "Popular",
-        image: "https://via.placeholder.com/600x750/19191f/f5b400?text=DesireX88+04",
-        step1Url: "https://example.com/step-1-blogger"
-      }
-    ];
+    // শুরুতে একদম খালি রাখা হয়েছে — আপনি পোস্ট যোগ করলে একটা একটা করে যুক্ত হবে
+    // উদাহরণ হিসেবে নতুন পোস্ট যোগ করার নিয়ম:
+    // {
+    //   title: "আপনার টাইটেল",
+    //   desc: "আপনার ডেসক্রিপশন",
+    //   badge: "Video",
+    //   views: "48.7K Views",
+    //   image: "https://...jpg",
+    //   step1Url: "https://your-step1-blogger-link"
+    // }
+    const POSTS = [];
 
-    const feedContainer = document.getElementById("feedContainer");
-    const moreBtn = document.getElementById("moreBtn");
-    const moreMenu = document.getElementById("moreMenu");
-    const topScrollBtn = document.getElementById("topScrollBtn");
+    const feedBox = document.getElementById("feedBox");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const mainDropdown = document.getElementById("mainDropdown");
+    const searchToggleBtn = document.getElementById("searchToggleBtn");
+    const searchBar = document.getElementById("searchBar");
+    const searchInput = document.getElementById("searchInput");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
 
-    const modal = document.getElementById("unlockModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const modalThumb = document.getElementById("modalThumb");
+    const unlockOverlay = document.getElementById("unlockOverlay");
+    const closeUnlockBtn = document.getElementById("closeUnlockBtn");
+    const modalImg = document.getElementById("modalImg");
     const modalTitle = document.getElementById("modalTitle");
-    const modalStepLink = document.getElementById("modalStepLink");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalGoLink = document.getElementById("modalGoLink");
+    const modalViews = document.getElementById("modalViews");
 
-    function createBannerSlot() {
-      const adCard = document.createElement("div");
-      adCard.className = "feed-ad";
+    function buildBannerSlot() {
+      const wrap = document.createElement("div");
+      wrap.className = "banner-slot";
 
-      const label = document.createElement("div");
-      label.className = "feed-ad-label";
-      label.textContent = "Sponsored";
+      const lbl = document.createElement("div");
+      lbl.className = "banner-label";
+      lbl.textContent = "Sponsored";
 
-      const iframe = document.createElement("iframe");
-      iframe.className = "ad-frame";
-      iframe.scrolling = "no";
-      iframe.setAttribute("frameborder", "0");
+      const frame = document.createElement("iframe");
+      frame.className = "ad-frame";
+      frame.scrolling = "no";
+      frame.setAttribute("frameborder", "0");
 
-      adCard.appendChild(label);
-      adCard.appendChild(iframe);
+      wrap.appendChild(lbl);
+      wrap.appendChild(frame);
 
-      // Sandbox-safe srcdoc দিয়ে আপনার 320x50 ব্যানার কোড লোড করা হচ্ছে
-      iframe.srcdoc = `<!DOCTYPE html>
+      frame.srcdoc = `<!DOCTYPE html>
 <html>
 <head><style>body{margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;}</style></head>
 <body>
@@ -423,70 +538,104 @@
 </body>
 </html>`;
 
-      return adCard;
+      return wrap;
     }
 
-    function openUnlockModal(post) {
-      modalThumb.src = post.image;
-      modalThumb.alt = post.title;
-      modalTitle.textContent = post.title;
-      modalStepLink.href = post.step1Url || "#";
-      modal.classList.add("open");
+    function openUnlockView(post) {
+      modalImg.src = post.image || "";
+      modalImg.alt = post.title || "";
+      modalTitle.textContent = post.title || "Unlock This Video";
+      modalDesc.textContent = post.desc || "";
+      modalGoLink.href = post.step1Url || "#";
+      modalViews.textContent = post.views ? `👁 ${post.views}` : "👁 View Video";
+      unlockOverlay.classList.add("open");
     }
 
-    function closeUnlockModal() {
-      modal.classList.remove("open");
+    function closeUnlockView() {
+      unlockOverlay.classList.remove("open");
     }
 
-    function renderFeed() {
-      feedContainer.innerHTML = "";
+    function renderList(filterText = "") {
+      feedBox.innerHTML = "";
+      const q = filterText.trim().toLowerCase();
 
-      POSTS.forEach((post, index) => {
+      const items = q
+        ? POSTS.filter(p =>
+            (p.title && p.title.toLowerCase().includes(q)) ||
+            (p.desc && p.desc.toLowerCase().includes(q))
+          )
+        : POSTS;
+
+      if (items.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = q
+          ? "কোনো পোস্ট পাওয়া যায়নি।"
+          : "এখনো কোনো পোস্ট দেওয়া হয়নি। নতুন পোস্ট যোগ করলে এখানে দেখা যাবে।";
+        feedBox.appendChild(empty);
+        return;
+      }
+
+      items.forEach((post, idx) => {
         const card = document.createElement("article");
-        card.className = "post-card";
+        card.className = "video-card";
 
         card.innerHTML = `
-          <div class="post-head">
-            <h2 class="post-title">${post.title}</h2>
-            <span class="post-tag">${post.tag || "Video"}</span>
+          <div class="card-top-row">
+            <div class="thumb-box">
+              <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <div class="badge-row">
+                <span class="video-badge">▶ ${post.badge || "Video"}</span>
+              </div>
+              <h2 class="card-title">${post.title || ""}</h2>
+              ${post.desc ? `<p class="card-desc">${post.desc}</p>` : ""}
+              ${post.views ? `<div class="card-views">👁 ${post.views}</div>` : ""}
+            </div>
           </div>
-          <div class="post-media">
-            <img src="${post.image}" alt="${post.title}" loading="lazy" />
-          </div>
-          <div class="post-footer">
-            <button class="unlock-btn" type="button">Unlock Video</button>
-          </div>
+          <button class="open-btn" type="button">▶ Unlock Video</button>
         `;
 
-        card.querySelector(".post-media").addEventListener("click", () => openUnlockModal(post));
-        card.querySelector(".unlock-btn").addEventListener("click", () => openUnlockModal(post));
-        feedContainer.appendChild(card);
+        card.addEventListener("click", () => openUnlockView(post));
+        feedBox.appendChild(card);
 
-        if (AD_EVERY > 0 && (index + 1) % AD_EVERY === 0) {
-          feedContainer.appendChild(createBannerSlot());
+        if (AD_EVERY > 0 && (idx + 1) % AD_EVERY === 0) {
+          feedBox.appendChild(buildBannerSlot());
         }
       });
     }
 
-    moreBtn.addEventListener("click", (e) => {
+    menuToggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      moreMenu.classList.toggle("open");
+      mainDropdown.classList.toggle("open");
     });
 
-    document.addEventListener("click", () => {
-      moreMenu.classList.remove("open");
+    searchToggleBtn.addEventListener("click", () => {
+      searchBar.classList.toggle("open");
+      if (searchBar.classList.contains("open")) {
+        searchInput.focus();
+      }
     });
 
-    topScrollBtn.addEventListener("click", () => {
+    searchInput.addEventListener("input", (e) => {
+      renderList(e.target.value);
+    });
+
+    scrollTopBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    closeModalBtn.addEventListener("click", closeUnlockModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeUnlockModal();
+    document.addEventListener("click", () => {
+      mainDropdown.classList.remove("open");
     });
 
-    renderFeed();
+    closeUnlockBtn.addEventListener("click", closeUnlockView);
+    unlockOverlay.addEventListener("click", (e) => {
+      if (e.target === unlockOverlay) closeUnlockView();
+    });
+
+    renderList();
   </script>
 </body>
 </html>
