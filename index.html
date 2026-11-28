@@ -6,20 +6,19 @@
   <title>DesireX88</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #050507;
-      --surface: #101015;
-      --surface-2: #17171e;
-      --gold: #f6b900;
+      --surface: #111116;
+      --surface-2: #17171f;
+      --gold: #f5b400;
       --gold-bright: #ffd43b;
-      --gold-dark: #9e6b00;
-      --gold-text: #120d00;
-      --border: rgba(246, 185, 0, 0.28);
+      --gold-text: #140e00;
+      --border: rgba(245, 180, 0, 0.34);
       --border-soft: rgba(255, 255, 255, 0.08);
       --text: #f5f5f7;
-      --muted: #9e9ea8;
+      --muted: #a1a1aa;
     }
 
     * {
@@ -32,32 +31,30 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(246, 185, 0, 0.14), transparent 42%),
-        radial-gradient(circle at 100% 75%, rgba(246, 185, 0, 0.08), transparent 45%),
+        radial-gradient(circle at 50% 6%, rgba(245, 180, 0, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(245, 180, 0, 0.12), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 78px;
     }
 
-    .app-shell {
-      max-width: 480px;
+    .app-wrap {
+      max-width: 460px;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
-      background: linear-gradient(180deg, rgba(16, 16, 21, 0.72) 0%, rgba(5, 5, 7, 0.96) 100%);
-      border-left: 1px solid rgba(246, 185, 0, 0.12);
-      border-right: 1px solid rgba(246, 185, 0, 0.12);
+      background: linear-gradient(180deg, rgba(14, 14, 19, 0.85) 0%, rgba(5, 5, 7, 0.98) 100%);
     }
 
-    /* Top Header */
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 35;
-      height: 60px;
+      z-index: 30;
+      height: 58px;
       padding: 0 14px;
-      background: rgba(7, 7, 10, 0.92);
+      background: rgba(6, 6, 9, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
       display: flex;
@@ -65,43 +62,44 @@
       justify-content: space-between;
     }
 
-    .top-icon-btn {
+    .top-btn {
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(246, 185, 0, 0.06);
-      color: var(--gold);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #14141a;
+      color: #f4f4f6;
       font-size: 18px;
       display: grid;
       place-items: center;
       cursor: pointer;
     }
 
-    .logo-script {
-      font-family: "Cinzel Decorative", Georgia, serif;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      background: linear-gradient(180deg, #ffe27a 0%, #f6b900 55%, #b67a00 100%);
+    .brand-script {
+      font-family: "Alex Brush", cursive;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.5px;
+      background: linear-gradient(180deg, #fff0a8 0%, #f5b400 55%, #b57900 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 18px rgba(246, 185, 0, 0.25);
+      filter: drop-shadow(0 2px 10px rgba(245, 180, 0, 0.28));
       cursor: pointer;
       user-select: none;
     }
 
-    /* Search Bar */
-    .search-wrap {
+    /* Search */
+    .search-box-wrap {
       padding: 10px 14px 4px;
       display: none;
     }
 
-    .search-wrap.open {
+    .search-box-wrap.open {
       display: block;
     }
 
-    .search-box {
+    .search-input {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -112,31 +110,31 @@
       outline: none;
     }
 
-    /* Views */
-    .view {
+    /* Pages */
+    .page {
       display: none;
       padding: 12px 14px 20px;
     }
 
-    .view.active {
+    .page.active {
       display: block;
     }
 
-    /* Hero Banner */
-    .hero-card {
+    /* Hero Card */
+    .hero-banner {
       position: relative;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1.5px solid var(--border);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(246, 185, 0, 0.12);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 18px rgba(245, 180, 0, 0.12);
+      background: linear-gradient(135deg, #3a0b24 0%, #15121e 55%, #2e1805 100%);
+      min-height: 220px;
       margin-bottom: 18px;
-      background: linear-gradient(135deg, #2b091d 0%, #13111c 55%, #2a1804 100%);
-      min-height: 215px;
       display: flex;
       align-items: center;
     }
 
-    .hero-bg-img {
+    .hero-bg {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -145,73 +143,68 @@
       opacity: 0.35;
     }
 
-    .hero-overlay {
+    .hero-content {
       position: relative;
       z-index: 2;
       width: 100%;
       padding: 20px;
-      background: linear-gradient(90deg, rgba(10, 8, 15, 0.92) 0%, rgba(10, 8, 15, 0.68) 60%, rgba(10, 8, 15, 0.25) 100%);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      background: linear-gradient(90deg, rgba(12, 8, 18, 0.92) 0%, rgba(12, 8, 18, 0.65) 62%, rgba(12, 8, 18, 0.2) 100%);
     }
 
-    .hero-sub {
-      font-size: 13px;
+    .hero-kicker {
+      font-size: 14px;
       color: #f3d27a;
       font-weight: 600;
       margin-bottom: 2px;
     }
 
-    .hero-title {
-      font-family: "Cinzel Decorative", Georgia, serif;
-      font-size: 26px;
-      font-weight: 900;
+    .hero-heading {
+      font-family: "Alex Brush", cursive;
+      font-size: 42px;
+      line-height: 1;
       color: var(--gold-bright);
-      line-height: 1.15;
       margin-bottom: 6px;
+      text-shadow: 0 2px 14px rgba(245, 180, 0, 0.35);
     }
 
-    .hero-tagline {
-      font-size: 12.5px;
+    .hero-sub {
+      font-size: 13px;
       color: #e4e4e7;
       margin-bottom: 14px;
     }
 
-    .hero-btn {
+    .gold-pill-btn {
       border: none;
       border-radius: 999px;
-      padding: 10px 18px;
-      background: linear-gradient(180deg, #ffd43b 0%, #f6b900 100%);
+      padding: 10px 20px;
+      background: linear-gradient(180deg, #ffd43b 0%, #f5b400 100%);
       color: var(--gold-text);
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(246, 185, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(245, 180, 0, 0.35);
     }
 
     /* Section Header */
-    .sec-head {
+    .section-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
     }
 
-    .sec-title {
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
+      gap: 6px;
     }
 
-    .see-all-btn {
+    .see-all {
       border: 1px solid var(--border);
-      background: rgba(246, 185, 0, 0.08);
-      color: var(--gold);
+      background: rgba(245, 180, 0, 0.08);
+      color: var(--gold-bright);
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 12px;
@@ -219,60 +212,59 @@
       cursor: pointer;
     }
 
-    /* 2-Column Grid for Home */
-    .grid-2 {
+    /* 2-Col Grid */
+    .grid-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .grid-card {
+    .grid-item {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
+      border: 1.2px solid var(--border);
+      border-radius: 16px;
       padding: 8px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
-    .grid-thumb-wrap {
+    .grid-img-box {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 11px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--surface-2);
     }
 
-    .grid-thumb-wrap img {
+    .grid-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .views-chip {
+    .view-badge {
       position: absolute;
       right: 7px;
       bottom: 7px;
-      background: rgba(5, 5, 8, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f5f5f7;
+      background: rgba(8, 8, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
       font-size: 11px;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
     }
 
-    .grid-card-title {
+    .item-title {
       font-size: 12.5px;
       font-weight: 700;
       line-height: 1.35;
-      color: var(--text);
       padding: 0 2px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -280,27 +272,27 @@
       overflow: hidden;
     }
 
-    .unlock-pill-btn {
+    .lock-outline-btn {
       width: 100%;
-      border: 1px solid rgba(246, 185, 0, 0.45);
+      border: 1px solid rgba(245, 180, 0, 0.55);
+      background: rgba(245, 180, 0, 0.08);
+      color: var(--gold-bright);
       border-radius: 999px;
       padding: 7px 10px;
-      background: rgba(246, 185, 0, 0.09);
-      color: var(--gold-bright);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Trending Filter Pills */
-    .filter-pills {
+    /* Filter Pills */
+    .pill-row {
       display: flex;
       gap: 8px;
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .pill-btn {
+    .filter-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -311,16 +303,16 @@
       cursor: pointer;
     }
 
-    .pill-btn.active {
-      background: linear-gradient(180deg, #ffd43b 0%, #f6b900 100%);
+    .filter-btn.active {
+      background: linear-gradient(180deg, #ffd43b 0%, #f5b400 100%);
       color: var(--gold-text);
       border-color: transparent;
     }
 
-    /* Horizontal / Feed List Card */
-    .list-card {
+    /* List Card */
+    .row-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.2px solid var(--border);
       border-radius: 16px;
       padding: 10px;
       display: flex;
@@ -328,26 +320,26 @@
       align-items: center;
       margin-bottom: 12px;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
-    .list-thumb {
-      width: 98px;
-      height: 118px;
+    .row-thumb {
+      width: 96px;
+      height: 116px;
       border-radius: 12px;
       overflow: hidden;
       flex-shrink: 0;
       background: var(--surface-2);
     }
 
-    .list-thumb img {
+    .row-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .list-body {
+    .row-info {
       flex: 1;
       min-width: 0;
       display: flex;
@@ -355,14 +347,13 @@
       gap: 6px;
     }
 
-    .list-title {
+    .row-title {
       font-size: 14px;
       font-weight: 700;
       line-height: 1.38;
-      color: var(--text);
     }
 
-    .list-desc {
+    .row-desc {
       font-size: 12px;
       color: var(--muted);
       line-height: 1.4;
@@ -372,7 +363,7 @@
       overflow: hidden;
     }
 
-    .list-meta-row {
+    .row-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -380,41 +371,23 @@
       margin-top: 2px;
     }
 
-    .list-views {
-      font-size: 12px;
-      color: #d4d4d8;
-      font-weight: 600;
-    }
-
-    .mini-unlock-btn {
-      border: 1px solid rgba(246, 185, 0, 0.5);
-      background: rgba(246, 185, 0, 0.1);
-      color: var(--gold-bright);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Adsterra 320x50 Banner Slot */
-    .ad-box {
+    /* Adsterra 320x50 Banner */
+    .ad-slot {
       background: var(--surface);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 8px 6px 10px;
+      padding: 7px 6px 9px;
       margin: 12px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       overflow: hidden;
     }
 
-    .ad-tag {
-      font-size: 10px;
+    .ad-caption {
+      font-size: 9.5px;
       color: var(--muted);
       letter-spacing: 0.7px;
       text-transform: uppercase;
@@ -428,57 +401,51 @@
       display: block;
     }
 
-    /* Premium Tab */
-    .gold-panel {
+    /* Premium */
+    .premium-card {
       background:
-        radial-gradient(circle at 50% 10%, rgba(246, 185, 0, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 12%, rgba(245, 180, 0, 0.24), transparent 55%),
         var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 16px;
+      border-radius: 20px;
+      padding: 22px 16px;
       text-align: center;
       margin-bottom: 14px;
     }
 
-    .big-crown {
-      font-size: 46px;
+    .crown-big {
+      font-size: 48px;
       color: var(--gold-bright);
       line-height: 1;
       margin-bottom: 10px;
-      text-shadow: 0 0 24px rgba(246, 185, 0, 0.45);
+      filter: drop-shadow(0 0 18px rgba(245, 180, 0, 0.45));
     }
 
-    .panel-title {
-      font-size: 24px;
+    .premium-heading {
+      font-size: 26px;
       font-weight: 800;
       color: var(--gold-bright);
       margin-bottom: 4px;
     }
 
-    .panel-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .check-list {
+    .check-stack {
       text-align: left;
+      max-width: 265px;
+      margin: 16px auto 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 270px;
-      margin: 0 auto 18px;
       font-size: 13.5px;
       font-weight: 600;
     }
 
-    .check-item {
+    .check-line {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .check-dot {
+    .check-sq {
       width: 20px;
       height: 20px;
       border-radius: 6px;
@@ -491,27 +458,13 @@
       flex-shrink: 0;
     }
 
-    .gold-cta {
-      width: 100%;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 18px;
-      background: linear-gradient(180deg, #ffd43b 0%, #f6b900 100%);
-      color: var(--gold-text);
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(246, 185, 0, 0.35);
-    }
-
-    .benefits-row {
+    .benefits-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
     }
 
-    .benefit-box {
+    .benefit-tile {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -519,26 +472,25 @@
       text-align: center;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--text);
     }
 
-    .benefit-box span {
+    .benefit-tile span {
       display: block;
       font-size: 20px;
-      margin-bottom: 6px;
       color: var(--gold);
+      margin-bottom: 6px;
     }
 
-    /* Settings & Privacy Cards */
-    .option-card {
+    /* Settings & Privacy */
+    .box-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.2px solid var(--border);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
-    .option-row {
+    .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -548,26 +500,26 @@
       font-weight: 600;
     }
 
-    .option-row:last-child {
+    .setting-row:last-child {
       border-bottom: none;
     }
 
-    .switch {
+    .toggle-pill {
       width: 46px;
       height: 26px;
       border-radius: 999px;
-      background: #2b2b36;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #2a2a35;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       position: relative;
       cursor: pointer;
     }
 
-    .switch.on {
+    .toggle-pill.on {
       background: var(--gold);
       border-color: var(--gold);
     }
 
-    .switch::after {
+    .toggle-pill::after {
       content: "";
       position: absolute;
       width: 20px;
@@ -579,57 +531,39 @@
       transition: transform 0.2s ease;
     }
 
-    .switch.on::after {
+    .toggle-pill.on::after {
       transform: translateX(20px);
-      background: #120d00;
+      background: #140e00;
     }
 
     /* Empty State */
-    .empty-box {
+    .empty-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.2px solid var(--border);
       border-radius: 18px;
       padding: 36px 18px;
       text-align: center;
       margin: 12px 0;
     }
 
-    .empty-icon {
-      font-size: 46px;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .empty-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .empty-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
+    /* Bottom Nav */
+    .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 480px;
-      height: 66px;
+      max-width: 460px;
+      height: 64px;
       background: rgba(8, 8, 12, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      z-index: 35;
+      z-index: 30;
     }
 
-    .nav-btn {
+    .tab-btn {
       border: none;
       background: transparent;
       color: var(--muted);
@@ -643,43 +577,38 @@
       cursor: pointer;
     }
 
-    .nav-btn.active {
+    .tab-btn.active {
       color: var(--gold-bright);
       font-weight: 800;
     }
 
-    .nav-ico {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    /* Slide Drawer */
-    .drawer-backdrop {
+    /* Drawer */
+    .drawer-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.76);
       display: none;
       z-index: 50;
     }
 
-    .drawer-backdrop.open {
+    .drawer-bg.open {
       display: block;
     }
 
-    .drawer {
-      width: 280px;
+    .drawer-panel {
+      width: 275px;
       max-width: 82vw;
       height: 100%;
       background: #0d0d12;
       border-right: 1px solid var(--border);
-      padding: 18px 14px;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       overflow-y: auto;
     }
 
-    .drawer-top {
+    .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -688,25 +617,7 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
-    .drawer-profile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar-ring {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: rgba(246, 185, 0, 0.12);
-      color: var(--gold-bright);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-
-    .drawer-link {
+    .drawer-item {
       width: 100%;
       text-align: left;
       background: transparent;
@@ -722,13 +633,13 @@
       cursor: pointer;
     }
 
-    .drawer-link:hover {
-      background: rgba(246, 185, 0, 0.1);
+    .drawer-item:hover {
+      background: rgba(245, 180, 0, 0.12);
       color: var(--gold-bright);
     }
 
     /* Unlock Modal */
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(4, 4, 7, 0.88);
@@ -740,189 +651,176 @@
       z-index: 65;
     }
 
-    .modal-backdrop.open {
+    .modal-bg.open {
       display: flex;
     }
 
-    .modal-sheet {
+    .modal-box {
       width: 100%;
-      max-width: 380px;
+      max-width: 375px;
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 20px;
       padding: 18px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
     }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-img-wrap {
+    .modal-thumb-wrap {
       position: relative;
       width: 100%;
-      height: 215px;
+      height: 210px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin: 12px 0;
       background: var(--surface-2);
     }
 
-    .modal-img-wrap img {
+    .modal-thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       filter: blur(3.5px) brightness(0.65);
     }
 
-    .lock-badge {
+    .lock-ring {
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: rgba(16, 16, 21, 0.92);
+      background: rgba(16, 16, 22, 0.92);
       border: 2px solid var(--gold-bright);
       display: grid;
       place-items: center;
-      font-size: 24px;
-      box-shadow: 0 0 24px rgba(246, 185, 0, 0.45);
+      font-size: 23px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
+  <div class="app-wrap">
     <header class="topbar">
-      <button class="top-icon-btn" id="openDrawerBtn" type="button" aria-label="Menu">☰</button>
-      <div class="logo-script" id="topLogo">DesireX88</div>
-      <button class="top-icon-btn" id="toggleSearchBtn" type="button" aria-label="Search">🔍</button>
+      <button class="top-btn" id="menuOpenBtn" type="button" aria-label="Menu">☰</button>
+      <div class="brand-script" id="headerLogo">DesireX88</div>
+      <button class="top-btn" id="searchOpenBtn" type="button" aria-label="Search">🔍</button>
     </header>
 
-    <!-- Search Bar -->
-    <div class="search-wrap" id="searchWrap">
-      <input class="search-box" id="searchInput" type="text" placeholder="Search posts..." />
+    <div class="search-box-wrap" id="searchBoxWrap">
+      <input class="search-input" id="searchInput" type="text" placeholder="Search videos..." />
     </div>
 
-    <!-- HOME VIEW -->
-    <section class="view active" id="view-home">
-      <div class="hero-card">
-        <img class="hero-bg-img" src="https://via.placeholder.com/600x360/26081a/f6b900?text=DesireX88" alt="" />
-        <div class="hero-overlay">
-          <div>
-            <div class="hero-sub">Welcome to</div>
-            <div class="hero-title">DesireX88</div>
-            <div class="hero-tagline">Watch • Unlock • Enjoy</div>
-            <button class="hero-btn" id="exploreNowBtn" type="button">Explore Now ▶</button>
-          </div>
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="hero-banner">
+        <img class="hero-bg" src="https://via.placeholder.com/600x360/2a091b/f5b400?text=DesireX88" alt="" />
+        <div class="hero-content">
+          <div class="hero-kicker">Welcome to</div>
+          <div class="hero-heading">DesireX88</div>
+          <div class="hero-sub">Watch • Unlock • Enjoy</div>
+          <button class="gold-pill-btn" id="heroExploreBtn" type="button">Explore Now ▶</button>
         </div>
       </div>
 
-      <div class="sec-head">
-        <div class="sec-title">🔥 Trending Videos</div>
-        <button class="see-all-btn" id="seeAllBtn" type="button">See All &gt;</button>
+      <div class="section-bar">
+        <div class="section-title">🔥 Trending Videos</div>
+        <button class="see-all" id="seeAllBtn" type="button">See All &gt;</button>
       </div>
 
-      <div id="homeFeedContainer"></div>
+      <div id="homeFeed"></div>
     </section>
 
-    <!-- TRENDING VIEW -->
-    <section class="view" id="view-trending">
-      <div class="sec-head">
-        <div class="sec-title">🔥 Trending</div>
+    <!-- TRENDING -->
+    <section class="page" id="page-trending">
+      <div class="section-bar">
+        <div class="section-title">🔥 Trending</div>
       </div>
-      <div class="filter-pills" id="filterPills">
-        <button class="pill-btn active" data-filter="All" type="button">All</button>
-        <button class="pill-btn" data-filter="Hot" type="button">Hot</button>
-        <button class="pill-btn" data-filter="Popular" type="button">Popular</button>
-        <button class="pill-btn" data-filter="New" type="button">New</button>
+      <div class="pill-row" id="categoryPills">
+        <button class="filter-btn active" data-cat="All" type="button">All</button>
+        <button class="filter-btn" data-cat="Hot" type="button">Hot</button>
+        <button class="filter-btn" data-cat="Popular" type="button">Popular</button>
+        <button class="filter-btn" data-cat="New" type="button">New</button>
       </div>
-      <div id="trendingFeedContainer"></div>
+      <div id="trendingFeed"></div>
     </section>
 
-    <!-- PREMIUM VIEW -->
-    <section class="view" id="view-premium">
-      <div class="gold-panel">
-        <div class="big-crown">♛</div>
-        <div class="panel-title">Go Premium</div>
-        <div class="panel-sub">Unlock Unlimited Access</div>
-        <div class="check-list">
-          <div class="check-item"><div class="check-dot">✓</div><div>Watch All Videos</div></div>
-          <div class="check-item"><div class="check-dot">✓</div><div>No Restrictions</div></div>
-          <div class="check-item"><div class="check-dot">✓</div><div>Ad-Free Experience</div></div>
+    <!-- PREMIUM -->
+    <section class="page" id="page-premium">
+      <div class="premium-card">
+        <div class="crown-big">♛</div>
+        <div class="premium-heading">Go Premium</div>
+        <div style="font-size:13.5px;color:var(--muted);">Unlock Unlimited Access</div>
+        <div class="check-stack">
+          <div class="check-line"><div class="check-sq">✓</div><div>Watch All Videos</div></div>
+          <div class="check-line"><div class="check-sq">✓</div><div>No Restrictions</div></div>
+          <div class="check-line"><div class="check-sq">✓</div><div>Ad-Free Experience</div></div>
         </div>
-        <button class="gold-cta" id="upgradeNowBtn" type="button">Upgrade Now ▶</button>
+        <button class="gold-pill-btn" id="upgradeBtn" type="button" style="width:100%;padding:13px 18px;font-size:14.5px;">Upgrade Now ▶</button>
       </div>
 
-      <div class="sec-head">
-        <div class="sec-title">💎 Premium Benefits</div>
+      <div class="section-bar">
+        <div class="section-title">💎 Premium Benefits</div>
       </div>
-      <div class="benefits-row">
-        <div class="benefit-box"><span>∞</span>Unlimited Access</div>
-        <div class="benefit-box"><span>⚡</span>Fast Streaming</div>
-        <div class="benefit-box"><span>🛡️</span>100% Safe &amp; Secure</div>
+      <div class="benefits-grid">
+        <div class="benefit-tile"><span>∞</span>Unlimited Access</div>
+        <div class="benefit-tile"><span>⚡</span>Fast Streaming</div>
+        <div class="benefit-tile"><span>🛡️</span>100% Safe &amp; Secure</div>
       </div>
     </section>
 
-    <!-- HISTORY VIEW -->
-    <section class="view" id="view-history">
-      <div class="sec-head">
+    <!-- HISTORY -->
+    <section class="page" id="page-history">
+      <div class="section-bar">
         <div>
-          <div class="sec-title">🕒 Your History</div>
+          <div class="section-title">🕒 Your History</div>
           <div style="font-size:12px;color:var(--muted);margin-top:2px;">Recently Watched Videos</div>
         </div>
       </div>
-      <div id="historyListContainer"></div>
-      <button class="gold-cta" id="clearHistoryBtn" type="button" style="margin-top:10px;">🗑 Clear History</button>
+      <div id="historyFeed"></div>
+      <button class="gold-pill-btn" id="clearHistoryBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:10px;">🗑 Clear History</button>
     </section>
 
-    <!-- OPTIONS / SETTINGS VIEW -->
-    <section class="view" id="view-options">
-      <div class="option-card">
-        <div class="sec-title" style="margin-bottom:4px;">⚙️ Settings</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Customize Your Experience</div>
+    <!-- OPTIONS -->
+    <section class="page" id="page-options">
+      <div class="box-card">
+        <div class="section-title" style="margin-bottom:2px;">⚙️ Settings</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Customize Your Experience</div>
 
-        <div class="option-row">
+        <div class="setting-row">
           <span>🌙 Dark Mode</span>
-          <div class="switch on" data-setting="darkMode"></div>
+          <div class="toggle-pill on"></div>
         </div>
-        <div class="option-row">
+        <div class="setting-row">
           <span>🔊 Auto Play Videos</span>
-          <div class="switch on" data-setting="autoPlay"></div>
+          <div class="toggle-pill on"></div>
         </div>
-        <div class="option-row">
+        <div class="setting-row">
           <span>📥 Data Saver</span>
-          <div class="switch" data-setting="dataSaver"></div>
+          <div class="toggle-pill"></div>
         </div>
-        <div class="option-row">
+        <div class="setting-row">
           <span>🌐 Language</span>
           <span style="color:var(--muted);font-size:13px;">English &gt;</span>
         </div>
-        <div class="option-row">
+        <div class="setting-row">
           <span>🔔 Notifications</span>
-          <div class="switch on" data-setting="notifications"></div>
+          <div class="toggle-pill on"></div>
         </div>
 
-        <button class="gold-cta" id="saveSettingsBtn" type="button" style="margin-top:14px;">✓ Save Changes</button>
+        <button class="gold-pill-btn" id="saveSettingsBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:12px;">✓ Save Changes</button>
       </div>
 
-      <div class="option-card" id="privacyCard">
-        <div class="sec-title" style="margin-bottom:4px;">🛡️ Privacy Policy</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Your Privacy, Our Priority</div>
-        <p style="font-size:12.5px;color:#d4d4d8;line-height:1.5;margin-bottom:12px;">
+      <div class="box-card" id="privacyBox">
+        <div class="section-title" style="margin-bottom:2px;">🛡️ Privacy Policy</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Your Privacy, Our Priority</div>
+        <p style="font-size:12.5px;color:#d4d4d8;line-height:1.5;margin-bottom:10px;">
           At DesireX88, we value your privacy and are committed to protecting your personal information.
         </p>
-        <div class="check-list" style="margin:0 0 14px;max-width:100%;font-size:12.5px;">
-          <div class="check-item"><div class="check-dot">✓</div><div>We do not share your data with third parties.</div></div>
-          <div class="check-item"><div class="check-dot">✓</div><div>Your browsing activity is kept private and secure.</div></div>
-          <div class="check-item"><div class="check-dot">✓</div><div>You can contact us anytime if you have any concerns.</div></div>
+        <div class="check-stack" style="margin:0 0 12px;max-width:100%;font-size:12.5px;">
+          <div class="check-line"><div class="check-sq">✓</div><div>We do not share your data with third parties.</div></div>
+          <div class="check-line"><div class="check-sq">✓</div><div>Your browsing activity is kept private and secure.</div></div>
+          <div class="check-line"><div class="check-sq">✓</div><div>You can contact us anytime if you have any concerns.</div></div>
         </div>
         <div style="text-align:center;border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--gold);">
           Last Updated: November 2026
@@ -930,114 +828,112 @@
       </div>
     </section>
 
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-view="home" type="button">
-        <span class="nav-ico">🏠</span>
+    <!-- Bottom Bar -->
+    <nav class="bottom-bar">
+      <button class="tab-btn active" data-page="home" type="button">
+        <span style="font-size:18px;">🏠</span>
         <span>Home</span>
       </button>
-      <button class="nav-btn" data-view="trending" type="button">
-        <span class="nav-ico">🔥</span>
+      <button class="tab-btn" data-page="trending" type="button">
+        <span style="font-size:18px;">🔥</span>
         <span>Trending</span>
       </button>
-      <button class="nav-btn" data-view="premium" type="button">
-        <span class="nav-ico">👑</span>
+      <button class="tab-btn" data-page="premium" type="button">
+        <span style="font-size:18px;">👑</span>
         <span>Premium</span>
       </button>
-      <button class="nav-btn" data-view="history" type="button">
-        <span class="nav-ico">🕒</span>
+      <button class="tab-btn" data-page="history" type="button">
+        <span style="font-size:18px;">🕒</span>
         <span>History</span>
       </button>
-      <button class="nav-btn" data-view="options" type="button">
-        <span class="nav-ico">⚙️</span>
+      <button class="tab-btn" data-page="options" type="button">
+        <span style="font-size:18px;">⚙️</span>
         <span>Options</span>
       </button>
     </nav>
   </div>
 
   <!-- Sidebar Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop">
-    <aside class="drawer" id="drawerPanel">
-      <div class="drawer-top">
-        <div class="drawer-profile">
-          <div class="avatar-ring">♛</div>
+  <div class="drawer-bg" id="drawerBg">
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);background:rgba(245,180,0,0.12);color:var(--gold-bright);display:grid;place-items:center;font-size:19px;">♛</div>
           <div>
             <div style="font-size:15px;font-weight:800;">DesireX88</div>
             <div style="font-size:11.5px;color:var(--muted);">Welcome Back!</div>
           </div>
         </div>
-        <button class="top-icon-btn" id="closeDrawerBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
+        <button class="top-btn" id="menuCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
       </div>
 
-      <button class="drawer-link" data-go-view="home" type="button">🏠 Home</button>
-      <button class="drawer-link" data-go-view="trending" type="button">🔥 Trending</button>
-      <button class="drawer-link" data-go-view="premium" type="button">💎 Premium</button>
-      <button class="drawer-link" data-go-view="history" type="button">🕒 History</button>
-      <button class="drawer-link" id="drawerClearHistory" type="button">🗑 Clear History</button>
-      <button class="drawer-link" id="drawerPrivacyBtn" type="button">🛡️ Privacy Policy</button>
-      <button class="drawer-link" data-go-view="options" type="button">⚙️ Settings</button>
-      <a class="drawer-link" href="https://t.me/HotAura88" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">📣 Telegram Channel</a>
-      <a class="drawer-link" href="https://t.me/businessId88" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">💬 Admin Support</a>
+      <button class="drawer-item" data-go="home" type="button">🏠 Home</button>
+      <button class="drawer-item" data-go="trending" type="button">🔥 Trending</button>
+      <button class="drawer-item" data-go="premium" type="button">💎 Premium</button>
+      <button class="drawer-item" data-go="history" type="button">🕒 History</button>
+      <button class="drawer-item" id="drawerClearBtn" type="button">🗑 Clear History</button>
+      <button class="drawer-item" id="drawerPrivacyLink" type="button">🛡️ Privacy Policy</button>
+      <button class="drawer-item" data-go="options" type="button">⚙️ Settings</button>
+      <button class="drawer-item" id="drawerLogoutBtn" type="button">↪ Logout</button>
     </aside>
   </div>
 
   <!-- Unlock Modal -->
-  <div class="modal-backdrop" id="unlockModal">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div class="logo-script" style="font-size:18px;">DesireX88</div>
-        <button class="top-icon-btn" id="closeModalBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
+  <div class="modal-bg" id="unlockModalBg">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="brand-script" style="font-size:28px;">DesireX88</div>
+        <button class="top-btn" id="modalCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
       </div>
 
-      <div class="modal-img-wrap">
+      <div class="modal-thumb-wrap">
         <img id="modalThumb" src="" alt="" />
-        <div class="lock-badge">🔒</div>
+        <div class="lock-ring">🔒</div>
       </div>
 
       <div id="modalTitle" style="font-size:17px;font-weight:800;margin-bottom:4px;">Unlock This Video</div>
-      <div id="modalDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.45;">Watch the full video by unlocking it</div>
+      <div id="modalDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Watch the full video by unlocking it</div>
 
-      <a id="modalUnlockBtn" href="#" rel="noopener noreferrer" class="gold-cta" style="display:block;text-decoration:none;margin-bottom:10px;">▶ Unlock Now</a>
-      <div id="modalViews" style="display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:12px;color:#e4e4e7;margin-bottom:8px;">👁 0 Views</div>
+      <a id="modalUnlockLink" href="#" rel="noopener noreferrer" class="gold-pill-btn" style="display:block;text-decoration:none;padding:12px 16px;font-size:14px;margin-bottom:10px;">▶ Unlock Now</a>
+      <div id="modalViews" style="display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:12px;color:#e4e4e7;margin-bottom:6px;">👁 0 Views</div>
       <div style="font-size:11.5px;color:var(--muted);">✓ Safe • Secure • Free</div>
     </div>
   </div>
 
   <script>
-    // প্রতি কয়টা পোস্টের পর ১টা ব্যানার অ্যাড আসবে
+    // প্রতি কয়টা পোস্টের পর ১টা 320x50 ব্যানার অ্যাড আসবে
     const AD_EVERY = 2;
 
-    // শুরুতে একদম খালি রাখা হয়েছে — আপনি পোস্ট যোগ করলে একটা একটা করে যুক্ত হবে
+    // শুরুতে একদম খালি — আপনি পোস্ট যোগ করলে একটা একটা করে যুক্ত হবে
     // {
-    //   id: "post-1",
     //   title: "আপনার টাইটেল",
     //   desc: "আপনার ডেসক্রিপশন",
-    //   category: "Hot", // Hot, Popular, New
-    //   views: "48.7K Views",
+    //   category: "Hot",
+    //   views: "95.4K",
     //   image: "https://...jpg",
     //   step1Url: "https://your-step1-blogger-link"
     // }
     const POSTS = [];
 
-    let activeCategory = "All";
-    let searchQuery = "";
-    let historyItems = JSON.parse(localStorage.getItem("desirex88_history") || "[]");
+    let currentCat = "All";
+    let searchTerm = "";
+    let historyList = JSON.parse(localStorage.getItem("dx88_history") || "[]");
 
-    function createBannerSlot() {
-      const box = document.createElement("div");
-      box.className = "ad-box";
+    function makeBannerSlot() {
+      const wrap = document.createElement("div");
+      wrap.className = "ad-slot";
 
-      const tag = document.createElement("div");
-      tag.className = "ad-tag";
-      tag.textContent = "Sponsored";
+      const cap = document.createElement("div");
+      cap.className = "ad-caption";
+      cap.textContent = "Sponsored";
 
       const iframe = document.createElement("iframe");
       iframe.className = "ad-frame";
       iframe.scrolling = "no";
       iframe.setAttribute("frameborder", "0");
 
-      box.appendChild(tag);
-      box.appendChild(iframe);
+      wrap.appendChild(cap);
+      wrap.appendChild(iframe);
 
       iframe.srcdoc = `<!DOCTYPE html>
 <html>
@@ -1056,274 +952,257 @@
 </body>
 </html>`;
 
-      return box;
+      return wrap;
     }
 
-    function saveHistory(post) {
-      historyItems = [post, ...historyItems.filter(item => item.title !== post.title)].slice(0, 25);
-      localStorage.setItem("desirex88_history", JSON.stringify(historyItems));
-      renderHistory();
+    function recordHistory(post) {
+      historyList = [post, ...historyList.filter(x => x.title !== post.title)].slice(0, 25);
+      localStorage.setItem("dx88_history", JSON.stringify(historyList));
+      drawHistory();
     }
 
-    function openUnlockModal(post) {
-      saveHistory(post);
+    function openUnlock(post) {
+      recordHistory(post);
       document.getElementById("modalThumb").src = post.image || "";
       document.getElementById("modalThumb").alt = post.title || "";
       document.getElementById("modalTitle").textContent = post.title || "Unlock This Video";
       document.getElementById("modalDesc").textContent = post.desc || "Watch the full video by unlocking it";
-      document.getElementById("modalUnlockBtn").href = post.step1Url || "#";
-      document.getElementById("modalViews").textContent = `👁 ${post.views || "Video"}`;
-      document.getElementById("unlockModal").classList.add("open");
+      document.getElementById("modalUnlockLink").href = post.step1Url || "#";
+      document.getElementById("modalViews").textContent = `👁 ${post.views || "0"}`;
+      document.getElementById("unlockModalBg").classList.add("open");
     }
 
-    function closeUnlockModal() {
-      document.getElementById("unlockModal").classList.remove("open");
+    function closeUnlock() {
+      document.getElementById("unlockModalBg").classList.remove("open");
     }
 
-    function getFilteredPosts() {
-      const q = searchQuery.trim().toLowerCase();
+    function filteredItems() {
+      const q = searchTerm.trim().toLowerCase();
       return POSTS.filter(p => {
-        const catMatch = activeCategory === "All" || (p.category && p.category.toLowerCase() === activeCategory.toLowerCase());
-        const textMatch = !q ||
+        const okCat = currentCat === "All" || (p.category && p.category.toLowerCase() === currentCat.toLowerCase());
+        const okText = !q ||
           (p.title && p.title.toLowerCase().includes(q)) ||
           (p.desc && p.desc.toLowerCase().includes(q));
-        return catMatch && textMatch;
+        return okCat && okText;
       });
     }
 
-    function buildGridCard(post) {
+    function createGridCard(post) {
       const card = document.createElement("div");
-      card.className = "grid-card";
+      card.className = "grid-item";
       card.innerHTML = `
-        <div class="grid-thumb-wrap">
+        <div class="grid-img-box">
           <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
-          <div class="views-chip">👁 ${post.views || "0"}</div>
+          <div class="view-badge">👁 ${post.views || "0"}</div>
         </div>
-        <div class="grid-card-title">${post.title || ""}</div>
-        <button class="unlock-pill-btn" type="button">🔒 Unlock Video</button>
+        <div class="item-title">${post.title || ""}</div>
+        <button class="lock-outline-btn" type="button">🔒 Unlock Video</button>
       `;
-      card.addEventListener("click", () => openUnlockModal(post));
+      card.addEventListener("click", () => openUnlock(post));
       return card;
     }
 
-    function buildListCard(post, includeDelete = false) {
+    function createRowCard(post, withDelete = false) {
       const card = document.createElement("div");
-      card.className = "list-card";
+      card.className = "row-card";
       card.innerHTML = `
-        <div class="list-thumb">
+        <div class="row-thumb">
           <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
         </div>
-        <div class="list-body">
-          <div class="list-title">${post.title || ""}</div>
-          ${post.desc ? `<div class="list-desc">${post.desc}</div>` : ""}
-          <div class="list-meta-row">
-            <span class="list-views">👁 ${post.views || "0"}</span>
+        <div class="row-info">
+          <div class="row-title">${post.title || ""}</div>
+          ${post.desc ? `<div class="row-desc">${post.desc}</div>` : ""}
+          <div class="row-bottom">
+            <span style="font-size:12px;color:#d4d4d8;font-weight:700;">👁 ${post.views || "0"}</span>
             <div style="display:flex;align-items:center;gap:6px;">
-              <button class="mini-unlock-btn" type="button">🔒 Unlock Video</button>
-              ${includeDelete ? `<button class="top-icon-btn del-btn" type="button" style="width:30px;height:30px;font-size:13px;">🗑</button>` : ""}
+              <button class="lock-outline-btn" type="button" style="width:auto;padding:6px 12px;font-size:11.5px;">🔒 Unlock Video</button>
+              ${withDelete ? `<button class="top-btn del-item" type="button" style="width:30px;height:30px;font-size:13px;">🗑</button>` : ""}
             </div>
           </div>
         </div>
       `;
       card.addEventListener("click", (e) => {
-        if (e.target.closest(".del-btn")) return;
-        openUnlockModal(post);
+        if (e.target.closest(".del-item")) return;
+        openUnlock(post);
       });
-
-      if (includeDelete) {
-        card.querySelector(".del-btn").addEventListener("click", (e) => {
+      if (withDelete) {
+        card.querySelector(".del-item").addEventListener("click", (e) => {
           e.stopPropagation();
-          historyItems = historyItems.filter(item => item.title !== post.title);
-          localStorage.setItem("desirex88_history", JSON.stringify(historyItems));
-          renderHistory();
+          historyList = historyList.filter(x => x.title !== post.title);
+          localStorage.setItem("dx88_history", JSON.stringify(historyList));
+          drawHistory();
         });
       }
-
       return card;
     }
 
-    function renderEmpty(container, message) {
-      container.innerHTML = `
-        <div class="empty-box">
-          <div class="empty-icon">🎬</div>
-          <div class="empty-title">No Videos Found!</div>
-          <div class="empty-sub">${message}</div>
-          <button class="gold-cta" id="emptyBackBtn" type="button">Go Back Home ▶</button>
+    function drawEmpty(target, msg) {
+      target.innerHTML = `
+        <div class="empty-card">
+          <div style="font-size:44px;color:var(--gold);margin-bottom:8px;">🎬</div>
+          <div style="font-size:18px;font-weight:800;margin-bottom:6px;">No Videos Found!</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">${msg}</div>
+          <button class="gold-pill-btn" id="backHomeBtn" type="button">Go Back Home ▶</button>
         </div>
       `;
-      container.querySelector("#emptyBackBtn").addEventListener("click", () => switchView("home"));
+      target.querySelector("#backHomeBtn").addEventListener("click", () => goPage("home"));
     }
 
-    function renderHome() {
-      const container = document.getElementById("homeFeedContainer");
-      const items = getFilteredPosts();
-      container.innerHTML = "";
+    function drawHome() {
+      const target = document.getElementById("homeFeed");
+      const items = filteredItems();
+      target.innerHTML = "";
 
       if (items.length === 0) {
-        renderEmpty(container, "No posts added yet. Add posts to show them here.");
+        drawEmpty(target, "No posts added yet. Add posts to show them here.");
         return;
       }
 
       for (let i = 0; i < items.length; i += 2) {
         const pair = items.slice(i, i + 2);
         const row = document.createElement("div");
-        row.className = "grid-2";
-        pair.forEach(p => row.appendChild(buildGridCard(p)));
-        container.appendChild(row);
+        row.className = "grid-pair";
+        pair.forEach(p => row.appendChild(createGridCard(p)));
+        target.appendChild(row);
 
-        const postCountSoFar = i + pair.length;
-        if (AD_EVERY > 0 && postCountSoFar % AD_EVERY === 0) {
-          container.appendChild(createBannerSlot());
+        const count = i + pair.length;
+        if (AD_EVERY > 0 && count % AD_EVERY === 0) {
+          target.appendChild(makeBannerSlot());
         }
       }
     }
 
-    function renderTrending() {
-      const container = document.getElementById("trendingFeedContainer");
-      const items = getFilteredPosts();
-      container.innerHTML = "";
+    function drawTrending() {
+      const target = document.getElementById("trendingFeed");
+      const items = filteredItems();
+      target.innerHTML = "";
 
       if (items.length === 0) {
-        renderEmpty(container, "Try another category or add new posts.");
+        drawEmpty(target, "Try another category or check back later.");
         return;
       }
 
-      items.forEach((p, index) => {
-        container.appendChild(buildListCard(p, false));
-        if (AD_EVERY > 0 && (index + 1) % AD_EVERY === 0) {
-          container.appendChild(createBannerSlot());
+      items.forEach((p, idx) => {
+        target.appendChild(createRowCard(p, false));
+        if (AD_EVERY > 0 && (idx + 1) % AD_EVERY === 0) {
+          target.appendChild(makeBannerSlot());
         }
       });
     }
 
-    function renderHistory() {
-      const container = document.getElementById("historyListContainer");
-      container.innerHTML = "";
+    function drawHistory() {
+      const target = document.getElementById("historyFeed");
+      target.innerHTML = "";
 
-      if (historyItems.length === 0) {
-        container.innerHTML = `
-          <div class="empty-box">
-            <div class="empty-icon">🕒</div>
-            <div class="empty-title">History is Empty</div>
-            <div class="empty-sub">Videos you open will appear here.</div>
+      if (historyList.length === 0) {
+        target.innerHTML = `
+          <div class="empty-card">
+            <div style="font-size:42px;color:var(--gold);margin-bottom:8px;">🕒</div>
+            <div style="font-size:17px;font-weight:800;margin-bottom:4px;">No History Yet</div>
+            <div style="font-size:13px;color:var(--muted);">Opened videos will show up here.</div>
           </div>
         `;
         return;
       }
 
-      historyItems.forEach(item => container.appendChild(buildListCard(item, true)));
+      historyList.forEach(item => target.appendChild(createRowCard(item, true)));
     }
 
-    function switchView(viewName) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById(`view-${viewName}`).classList.add("active");
+    function goPage(name) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(`page-${name}`).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.page === name));
 
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === viewName);
-      });
-
-      if (viewName === "home") renderHome();
-      if (viewName === "trending") renderTrending();
-      if (viewName === "history") renderHistory();
+      if (name === "home") drawHome();
+      if (name === "trending") drawTrending();
+      if (name === "history") drawHistory();
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Navigation Events
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => goPage(b.dataset.page)));
+    document.getElementById("headerLogo").addEventListener("click", () => goPage("home"));
+    document.getElementById("heroExploreBtn").addEventListener("click", () => goPage("trending"));
+    document.getElementById("seeAllBtn").addEventListener("click", () => goPage("trending"));
+    document.getElementById("upgradeBtn").addEventListener("click", () => {
+      if (POSTS[0] && POSTS[0].step1Url) window.location.href = POSTS[0].step1Url;
     });
 
-    document.getElementById("topLogo").addEventListener("click", () => switchView("home"));
-    document.getElementById("exploreNowBtn").addEventListener("click", () => switchView("trending"));
-    document.getElementById("seeAllBtn").addEventListener("click", () => switchView("trending"));
-    document.getElementById("upgradeNowBtn").addEventListener("click", () => {
-      if (POSTS[0] && POSTS[0].step1Url) {
-        window.location.href = POSTS[0].step1Url;
-      }
-    });
-
-    // Search Toggle
-    document.getElementById("toggleSearchBtn").addEventListener("click", () => {
-      const wrap = document.getElementById("searchWrap");
-      wrap.classList.toggle("open");
-      if (wrap.classList.contains("open")) {
-        document.getElementById("searchInput").focus();
-      }
+    document.getElementById("searchOpenBtn").addEventListener("click", () => {
+      const box = document.getElementById("searchBoxWrap");
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) document.getElementById("searchInput").focus();
     });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderHome();
-      renderTrending();
+      searchTerm = e.target.value;
+      drawHome();
+      drawTrending();
     });
 
-    // Category Pills
-    document.querySelectorAll(".pill-btn").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll(".pill-btn").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        activeCategory = pill.dataset.filter;
-        renderTrending();
-      });
-    });
-
-    // Drawer Controls
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("openDrawerBtn").addEventListener("click", () => drawerBackdrop.classList.add("open"));
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
-    drawerBackdrop.addEventListener("click", (e) => {
-      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
-    });
-
-    document.querySelectorAll(".drawer-link[data-go-view]").forEach(btn => {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        drawerBackdrop.classList.remove("open");
-        switchView(btn.dataset.goView);
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        drawTrending();
       });
     });
 
-    document.getElementById("drawerPrivacyBtn").addEventListener("click", () => {
-      drawerBackdrop.classList.remove("open");
-      switchView("options");
-      setTimeout(() => {
-        document.getElementById("privacyCard").scrollIntoView({ behavior: "smooth" });
-      }, 100);
+    const drawerBg = document.getElementById("drawerBg");
+    document.getElementById("menuOpenBtn").addEventListener("click", () => drawerBg.classList.add("open"));
+    document.getElementById("menuCloseBtn").addEventListener("click", () => drawerBg.classList.remove("open"));
+    drawerBg.addEventListener("click", (e) => {
+      if (e.target === drawerBg) drawerBg.classList.remove("open");
     });
 
-    function clearAllHistory() {
-      historyItems = [];
-      localStorage.removeItem("desirex88_history");
-      renderHistory();
+    document.querySelectorAll(".drawer-item[data-go]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        drawerBg.classList.remove("open");
+        goPage(btn.dataset.go);
+      });
+    });
+
+    document.getElementById("drawerPrivacyLink").addEventListener("click", () => {
+      drawerBg.classList.remove("open");
+      goPage("options");
+      setTimeout(() => document.getElementById("privacyBox").scrollIntoView({ behavior: "smooth" }), 100);
+    });
+
+    function wipeHistory() {
+      historyList = [];
+      localStorage.removeItem("dx88_history");
+      drawHistory();
     }
 
-    document.getElementById("clearHistoryBtn").addEventListener("click", clearAllHistory);
-    document.getElementById("drawerClearHistory").addEventListener("click", () => {
-      drawerBackdrop.classList.remove("open");
-      clearAllHistory();
-      switchView("history");
+    document.getElementById("clearHistoryBtn").addEventListener("click", wipeHistory);
+    document.getElementById("drawerClearBtn").addEventListener("click", () => {
+      drawerBg.classList.remove("open");
+      wipeHistory();
+      goPage("history");
     });
 
-    // Switches & Modal
-    document.querySelectorAll(".switch").forEach(sw => {
-      sw.addEventListener("click", () => sw.classList.toggle("on"));
+    document.getElementById("drawerLogoutBtn").addEventListener("click", () => {
+      drawerBg.classList.remove("open");
+      goPage("home");
     });
 
+    document.querySelectorAll(".toggle-pill").forEach(t => t.addEventListener("click", () => t.classList.toggle("on")));
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
       const btn = document.getElementById("saveSettingsBtn");
-      const old = btn.textContent;
+      const prev = btn.textContent;
       btn.textContent = "✓ Saved!";
-      setTimeout(() => { btn.textContent = old; }, 1200);
+      setTimeout(() => { btn.textContent = prev; }, 1200);
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", closeUnlockModal);
-    document.getElementById("unlockModal").addEventListener("click", (e) => {
-      if (e.target === document.getElementById("unlockModal")) closeUnlockModal();
+    document.getElementById("modalCloseBtn").addEventListener("click", closeUnlock);
+    document.getElementById("unlockModalBg").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("unlockModalBg")) closeUnlock();
     });
 
-    renderHome();
-    renderTrending();
-    renderHistory();
+    drawHome();
+    drawTrending();
+    drawHistory();
   </script>
 </body>
 </html>
