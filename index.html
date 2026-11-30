@@ -10,21 +10,26 @@
   <style>
     :root {
       --bg: #050508;
-      --surface: #111117;
-      --surface-2: #181822;
+      --surface: #121219;
+      --surface-2: #191924;
       --gold: #f5b400;
       --gold-bright: #ffd43b;
+      --gold-deep: #9c6200;
       --gold-text: #140d00;
-      --border: rgba(245, 180, 0, 0.34);
+      --border: rgba(255, 212, 59, 0.36);
       --border-soft: rgba(255, 255, 255, 0.08);
       --text: #f5f5f7;
       --muted: #a1a1aa;
+      --shadow-3d:
+        0 10px 24px rgba(0, 0, 0, 0.78),
+        0 3px 0 rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     body.amoled-mode {
       --bg: #000000;
-      --surface: #09090d;
-      --surface-2: #121218;
+      --surface: #0a0a0f;
+      --surface-2: #12121a;
     }
 
     * {
@@ -37,12 +42,13 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 4%, rgba(245, 180, 0, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(255, 212, 59, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.14), transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(245, 180, 0, 0.1), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 76px;
+      padding-bottom: 80px;
     }
 
     .app-shell {
@@ -50,97 +56,106 @@
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
-      background: linear-gradient(180deg, rgba(14, 14, 20, 0.9) 0%, rgba(5, 5, 8, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(16, 16, 24, 0.92) 0%, rgba(5, 5, 8, 0.99) 100%);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
     }
 
-    /* Header */
+    /* 3D Top Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      height: 62px;
+      height: 64px;
       padding: 0 14px;
-      background: rgba(6, 6, 10, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
+      background: linear-gradient(180deg, rgba(20, 20, 30, 0.96) 0%, rgba(7, 7, 11, 0.96) 100%);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 212, 59, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: #14141c;
-      color: #f4f4f6;
+    .icon-btn-3d {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 212, 59, 0.28);
+      background: linear-gradient(180deg, #1d1d29 0%, #101016 100%);
+      color: var(--gold-bright);
       font-size: 18px;
       display: grid;
       place-items: center;
       cursor: pointer;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.65),
+        0 2px 0 #050507,
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .icon-btn-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
     }
 
-    /* 3D Glowing Logo Container */
-    .logo-3d {
+    /* 3D Logo Stage */
+    .logo-stage {
       position: relative;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      animation: logoFloat 3.2s ease-in-out infinite;
+      animation: float3d 3.4s ease-in-out infinite;
     }
 
-    .logo-3d::before {
+    .logo-stage::before {
       content: "";
       position: absolute;
-      inset: -4px;
+      inset: -5px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 212, 59, 0.55) 0%, rgba(168, 85, 247, 0.45) 58%, transparent 75%);
-      filter: blur(7px);
-      animation: pulseGlow 2.4s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(255, 212, 59, 0.55) 0%, rgba(168, 85, 247, 0.45) 55%, transparent 76%);
+      filter: blur(8px);
       z-index: 0;
     }
 
-    .logo-3d img,
-    .logo-3d svg {
+    .logo-stage img,
+    .logo-stage svg {
       position: relative;
       z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: contain;
       border-radius: 50%;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 8px rgba(255, 212, 59, 0.65)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.5));
+      filter:
+        drop-shadow(0 5px 10px rgba(0, 0, 0, 0.85))
+        drop-shadow(0 0 9px rgba(255, 212, 59, 0.7))
+        drop-shadow(0 0 14px rgba(168, 85, 247, 0.55));
     }
 
-    .logo-3d-hero {
-      width: 106px;
-      height: 106px;
+    .logo-stage-hero {
+      width: 112px;
+      height: 112px;
     }
 
-    .logo-3d-hero::before {
-      inset: -7px;
-      filter: blur(11px);
+    .logo-stage-hero::before {
+      inset: -8px;
+      filter: blur(12px);
     }
 
-    @keyframes logoFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-3px) scale(1.03); }
-    }
-
-    @keyframes pulseGlow {
-      0% { opacity: 0.72; transform: scale(0.96); }
-      100% { opacity: 1; transform: scale(1.06); }
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
     }
 
     .brand-word {
@@ -148,10 +163,10 @@
       font-size: 20px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      background: linear-gradient(180deg, #fff3b0 0%, #ffd43b 45%, #e59a00 85%, #fff0a8 100%);
+      background: linear-gradient(180deg, #fff6bd 0%, #ffd43b 48%, #d98a00 90%, #fff0a8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(245, 180, 0, 0.35));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 10px rgba(245, 180, 0, 0.35));
     }
 
     /* Search */
@@ -166,13 +181,14 @@
 
     .search-input {
       width: 100%;
-      background: var(--surface);
+      background: linear-gradient(180deg, #161620 0%, #0e0e14 100%);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 11px 14px;
       color: var(--text);
       font-size: 13.5px;
       outline: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.4);
     }
 
     /* Pages */
@@ -185,14 +201,20 @@
       display: block;
     }
 
-    /* Hero Card */
+    /* 3D Hero Card */
     .hero-card {
-      border-radius: 20px;
+      position: relative;
+      border-radius: 22px;
       border: 1.5px solid var(--border);
       background:
-        radial-gradient(circle at 82% 50%, rgba(168, 85, 247, 0.16), transparent 48%),
-        linear-gradient(135deg, #2b0a21 0%, #14111e 52%, #291705 100%);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 180, 0, 0.15);
+        radial-gradient(circle at 82% 45%, rgba(168, 85, 247, 0.24), transparent 52%),
+        radial-gradient(circle at 15% 15%, rgba(255, 212, 59, 0.16), transparent 50%),
+        linear-gradient(145deg, #270b22 0%, #13101d 52%, #261504 100%);
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.85),
+        0 4px 0 #09060c,
+        0 0 24px rgba(245, 180, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       padding: 18px;
       margin-bottom: 18px;
       display: flex;
@@ -203,7 +225,7 @@
 
     .hero-kicker {
       font-size: 13px;
-      color: #f3d27a;
+      color: #f7dc88;
       font-weight: 600;
       margin-bottom: 2px;
     }
@@ -212,12 +234,12 @@
       font-family: "Cinzel Decorative", Georgia, serif;
       font-size: 24px;
       font-weight: 900;
-      background: linear-gradient(180deg, #fff3b0 0%, #ffd43b 55%, #e59a00 100%);
+      background: linear-gradient(180deg, #fff6bd 0%, #ffd43b 52%, #d98a00 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.15;
       margin-bottom: 6px;
-      filter: drop-shadow(0 2px 10px rgba(245, 180, 0, 0.35));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(245, 180, 0, 0.35));
     }
 
     .hero-sub {
@@ -226,16 +248,26 @@
       margin-bottom: 14px;
     }
 
-    .gold-btn {
-      border: none;
+    /* 3D Gold Button */
+    .btn-3d-gold {
+      border: 1px solid #fff099;
       border-radius: 999px;
-      padding: 10px 18px;
-      background: linear-gradient(180deg, #ffe066 0%, #f5b400 100%);
+      padding: 10px 20px;
+      background: linear-gradient(180deg, #ffe270 0%, #f5b400 62%, #c98200 100%);
       color: var(--gold-text);
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(245, 180, 0, 0.38);
+      box-shadow:
+        0 8px 20px rgba(245, 180, 0, 0.35),
+        0 3px 0 #7a4900,
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn-3d-gold:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 10px rgba(245, 180, 0, 0.3), 0 1px 0 #7a4900;
     }
 
     /* Section Bar */
@@ -252,39 +284,50 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
     .see-all-btn {
       border: 1px solid var(--border);
-      background: rgba(245, 180, 0, 0.08);
+      background: linear-gradient(180deg, #1f1f2c 0%, #121218 100%);
       color: var(--gold-bright);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), 0 2px 0 #07070a;
     }
 
-    /* 2-Column Grid */
+    /* 3D 2-Column Grid */
     .grid-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .pro-grid-card {
+    .card-3d-grid {
       position: relative;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1.2px solid var(--border);
-      background: var(--surface);
+      border: 1.4px solid var(--border);
+      background: linear-gradient(180deg, #191924 0%, #0e0e14 100%);
       aspect-ratio: 3 / 4.35;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-3d);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .pro-grid-card img {
+    .card-3d-grid:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 16px 28px rgba(0, 0, 0, 0.88),
+        0 4px 0 #07070a,
+        0 0 18px rgba(245, 180, 0, 0.22);
+    }
+
+    .card-3d-grid img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -292,14 +335,14 @@
       transition: transform 0.35s ease;
     }
 
-    body.auto-preview .pro-grid-card:hover img {
-      transform: scale(1.05);
+    body.auto-preview .card-3d-grid:hover img {
+      transform: scale(1.06);
     }
 
     .card-gradient {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(5, 5, 8, 0.08) 35%, rgba(5, 5, 8, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(5, 5, 8, 0.1) 35%, rgba(5, 5, 8, 0.94) 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -314,28 +357,28 @@
     }
 
     .tag-pill {
-      background: rgba(245, 180, 0, 0.92);
+      background: linear-gradient(180deg, #ffe066 0%, #f5b400 100%);
       color: #140d00;
       font-size: 10px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       text-transform: uppercase;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
     }
 
-    .center-play {
+    .center-play-3d {
       align-self: center;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: rgba(245, 180, 0, 0.22);
+      background: radial-gradient(circle at 35% 30%, rgba(255, 224, 102, 0.36), rgba(20, 20, 28, 0.88));
       border: 1.5px solid var(--gold-bright);
-      backdrop-filter: blur(4px);
       color: var(--gold-bright);
       font-size: 16px;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8), 0 0 16px rgba(245, 180, 0, 0.35);
     }
 
     .card-bottom-info {
@@ -374,43 +417,51 @@
 
     .filter-btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: linear-gradient(180deg, #1b1b26 0%, #101016 100%);
       color: var(--text);
       border-radius: 999px;
       padding: 7px 16px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), 0 2px 0 #060609;
     }
 
     .filter-btn.active {
-      background: linear-gradient(180deg, #ffd43b 0%, #f5b400 100%);
+      background: linear-gradient(180deg, #ffe066 0%, #f5b400 100%);
       color: var(--gold-text);
-      border-color: transparent;
+      border-color: #fff099;
+      box-shadow: 0 6px 16px rgba(245, 180, 0, 0.32), 0 2px 0 #8a5500;
     }
 
-    /* Row Card */
-    .row-card {
-      background: var(--surface);
-      border: 1.2px solid var(--border);
-      border-radius: 16px;
+    /* 3D List Card */
+    .row-card-3d {
+      background: linear-gradient(180deg, #171722 0%, #0f0f15 100%);
+      border: 1.3px solid var(--border);
+      border-radius: 18px;
       padding: 10px;
       display: flex;
       gap: 12px;
       align-items: center;
       margin-bottom: 12px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-3d);
+      transition: transform 0.16s ease;
+    }
+
+    .row-card-3d:active {
+      transform: translateY(2px);
     }
 
     .row-thumb {
-      position: relative;
       width: 96px;
       height: 116px;
-      border-radius: 12px;
+      border-radius: 13px;
       overflow: hidden;
       flex-shrink: 0;
+      border: 1px solid rgba(255, 212, 59, 0.25);
       background: var(--surface-2);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75);
     }
 
     .row-thumb img {
@@ -454,9 +505,9 @@
       font-size: 10px;
       font-weight: 700;
       color: var(--gold-bright);
-      background: rgba(245, 180, 0, 0.12);
-      border: 1px solid rgba(245, 180, 0, 0.25);
-      padding: 1px 7px;
+      background: rgba(245, 180, 0, 0.13);
+      border: 1px solid rgba(255, 212, 59, 0.28);
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
@@ -469,29 +520,31 @@
     }
 
     .unlock-chip-btn {
-      border: 1px solid rgba(245, 180, 0, 0.55);
-      background: rgba(245, 180, 0, 0.1);
+      border: 1px solid rgba(255, 212, 59, 0.55);
+      background: linear-gradient(180deg, rgba(255, 212, 59, 0.2), rgba(245, 180, 0, 0.08));
       color: var(--gold-bright);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
     }
 
-    /* Banner Ad Slot (320x50) */
-    .ad-slot {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 7px 6px 9px;
+    /* 3D Banner Ad Slot (320x50 Only) */
+    .ad-slot-3d {
+      background: linear-gradient(180deg, #171722 0%, #0d0d13 100%);
+      border: 1.2px solid rgba(255, 212, 59, 0.25);
+      border-radius: 16px;
+      padding: 8px 6px 10px;
       margin: 12px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .ad-caption {
@@ -509,13 +562,14 @@
       display: block;
     }
 
-    /* Settings & Privacy */
-    .box-card {
-      background: var(--surface);
-      border: 1.2px solid var(--border);
-      border-radius: 18px;
+    /* 3D Settings & Privacy Cards */
+    .box-card-3d {
+      background: linear-gradient(180deg, #171722 0%, #0e0e14 100%);
+      border: 1.3px solid var(--border);
+      border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow-3d);
     }
 
     .setting-row {
@@ -533,46 +587,50 @@
     }
 
     .toggle-pill {
-      width: 46px;
-      height: 26px;
+      width: 48px;
+      height: 27px;
       border-radius: 999px;
-      background: #2a2a35;
+      background: #242430;
       border: 1px solid rgba(255, 255, 255, 0.14);
       position: relative;
       cursor: pointer;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
     }
 
     .toggle-pill.on {
-      background: var(--gold);
-      border-color: var(--gold);
+      background: linear-gradient(180deg, #ffe066 0%, #f5b400 100%);
+      border-color: #fff099;
+      box-shadow: 0 0 12px rgba(245, 180, 0, 0.35);
     }
 
     .toggle-pill::after {
       content: "";
       position: absolute;
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       background: #ffffff;
       top: 2px;
       left: 2px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
       transition: transform 0.2s ease;
     }
 
     .toggle-pill.on::after {
-      transform: translateX(20px);
+      transform: translateX(21px);
       background: #140d00;
     }
 
     .lang-btn {
       border: 1px solid var(--border);
-      background: rgba(245, 180, 0, 0.1);
+      background: linear-gradient(180deg, #21212f 0%, #13131b 100%);
       color: var(--gold-bright);
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
     }
 
     .check-stack {
@@ -594,37 +652,40 @@
       width: 20px;
       height: 20px;
       border-radius: 6px;
-      background: var(--gold);
+      background: linear-gradient(180deg, #ffe066 0%, #f5b400 100%);
       color: var(--gold-text);
       font-size: 12px;
       font-weight: 900;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
 
-    /* Empty State */
-    .empty-card {
-      background: var(--surface);
-      border: 1.2px solid var(--border);
-      border-radius: 18px;
+    /* 3D Empty State */
+    .empty-card-3d {
+      background: linear-gradient(180deg, #171722 0%, #0e0e14 100%);
+      border: 1.3px solid var(--border);
+      border-radius: 20px;
       padding: 36px 18px;
       text-align: center;
       margin: 12px 0;
+      box-shadow: var(--shadow-3d);
     }
 
-    /* Bottom Bar (3 Tabs only: Home, Trending, History) */
-    .bottom-bar {
+    /* 3D Bottom Nav (3 Tabs only: Home, Trending, History) */
+    .bottom-bar-3d {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
       max-width: 460px;
-      height: 64px;
-      background: rgba(8, 8, 12, 0.96);
-      backdrop-filter: blur(12px);
+      height: 66px;
+      background: linear-gradient(180deg, rgba(22, 22, 32, 0.98) 0%, rgba(7, 7, 11, 0.99) 100%);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.85);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       z-index: 30;
@@ -642,18 +703,21 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.14s ease, color 0.14s ease;
     }
 
     .tab-btn.active {
       color: var(--gold-bright);
       font-weight: 800;
+      transform: translateY(-2px);
+      text-shadow: 0 0 12px rgba(255, 212, 59, 0.45);
     }
 
     /* Drawer */
     .drawer-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       z-index: 50;
     }
@@ -666,8 +730,9 @@
       width: 275px;
       max-width: 82vw;
       height: 100%;
-      background: #0d0d12;
-      border-right: 1px solid var(--border);
+      background: linear-gradient(180deg, #14141e 0%, #09090e 100%);
+      border-right: 1.5px solid var(--border);
+      box-shadow: 12px 0 34px rgba(0, 0, 0, 0.9);
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
@@ -687,12 +752,12 @@
     .drawer-item {
       width: 100%;
       text-align: left;
-      background: transparent;
-      border: none;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
       color: var(--text);
       text-decoration: none;
       padding: 11px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 13.5px;
       font-weight: 600;
       display: flex;
@@ -703,15 +768,16 @@
 
     .drawer-item:hover {
       background: rgba(245, 180, 0, 0.12);
+      border-color: rgba(255, 212, 59, 0.25);
       color: var(--gold-bright);
     }
 
-    /* Unlock Modal */
+    /* 3D Unlock Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(4, 4, 7, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(4, 4, 7, 0.9);
+      backdrop-filter: blur(7px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -723,25 +789,27 @@
       display: flex;
     }
 
-    .modal-box {
+    .modal-box-3d {
       width: 100%;
       max-width: 375px;
-      background: var(--surface);
+      background: linear-gradient(180deg, #1b1b26 0%, #0f0f15 100%);
       border: 1.5px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 18px;
       text-align: center;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.92), 0 0 24px rgba(245, 180, 0, 0.2);
     }
 
     .modal-thumb-wrap {
       position: relative;
       width: 100%;
       height: 210px;
-      border-radius: 14px;
+      border-radius: 15px;
       overflow: hidden;
       border: 1px solid var(--border);
       margin: 12px 0;
       background: var(--surface-2);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .modal-thumb-wrap img {
@@ -751,27 +819,28 @@
       filter: blur(3.5px) brightness(0.65);
     }
 
-    .lock-ring {
+    .lock-ring-3d {
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: rgba(16, 16, 22, 0.92);
+      background: radial-gradient(circle at 35% 30%, #2a2a38, #0e0e14);
       border: 2px solid var(--gold-bright);
       display: grid;
       place-items: center;
-      font-size: 23px;
+      font-size: 24px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85), 0 0 20px rgba(245, 180, 0, 0.45);
     }
 
     .toast {
       position: fixed;
-      bottom: 76px;
+      bottom: 78px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1c1c26;
+      background: #1c1c28;
       border: 1px solid var(--gold);
       color: var(--gold-bright);
       padding: 8px 16px;
@@ -780,6 +849,7 @@
       font-weight: 700;
       display: none;
       z-index: 80;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
     }
 
     .toast.show {
@@ -790,12 +860,12 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <button class="icon-btn" id="menuOpenBtn" type="button" aria-label="Menu">☰</button>
+      <button class="icon-btn-3d" id="menuOpenBtn" type="button" aria-label="Menu">☰</button>
       <div class="brand-group" id="headerLogo">
-        <div class="logo-3d" data-logo-slot></div>
+        <div class="logo-stage" data-logo-slot></div>
         <div class="brand-word">DesireX88</div>
       </div>
-      <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search">🔍</button>
+      <button class="icon-btn-3d" id="searchOpenBtn" type="button" aria-label="Search">🔍</button>
     </header>
 
     <div class="search-wrap" id="searchBoxWrap">
@@ -809,9 +879,9 @@
           <div class="hero-kicker" data-i18n="welcome">Welcome to</div>
           <div class="hero-title">DesireX88</div>
           <div class="hero-sub">Watch • Unlock • Enjoy</div>
-          <button class="gold-btn" id="heroExploreBtn" type="button" data-i18n="exploreNow">Explore Now ▶</button>
+          <button class="btn-3d-gold" id="heroExploreBtn" type="button" data-i18n="exploreNow">Explore Now ▶</button>
         </div>
-        <div class="logo-3d logo-3d-hero" data-logo-slot></div>
+        <div class="logo-stage logo-stage-hero" data-logo-slot></div>
       </div>
 
       <div class="section-bar">
@@ -845,12 +915,12 @@
         </div>
       </div>
       <div id="historyFeed"></div>
-      <button class="gold-btn" id="clearHistoryBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:10px;" data-i18n="clearHistory">🗑 Clear History</button>
+      <button class="btn-3d-gold" id="clearHistoryBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:10px;" data-i18n="clearHistory">🗑 Clear History</button>
     </section>
 
     <!-- SETTINGS & PRIVACY -->
     <section class="page" id="page-settings">
-      <div class="box-card">
+      <div class="box-card-3d">
         <div class="section-title" style="margin-bottom:2px;" data-i18n="settingsTitle">⚙️ Settings</div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Customize Your Experience</div>
 
@@ -875,10 +945,10 @@
           <div class="toggle-pill on" id="toggleNotify"></div>
         </div>
 
-        <button class="gold-btn" id="saveSettingsBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:12px;" data-i18n="saveChanges">✓ Save Changes</button>
+        <button class="btn-3d-gold" id="saveSettingsBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:12px;" data-i18n="saveChanges">✓ Save Changes</button>
       </div>
 
-      <div class="box-card" id="privacyBox">
+      <div class="box-card-3d" id="privacyBox">
         <div class="section-title" style="margin-bottom:2px;" data-i18n="privacyTitle">🛡️ Privacy Policy</div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Your Privacy, Our Priority</div>
         <p style="font-size:12.5px;color:#d4d4d8;line-height:1.5;margin-bottom:10px;">
@@ -895,8 +965,8 @@
       </div>
     </section>
 
-    <!-- Bottom Bar (3 Tabs only: Home, Trending, History) -->
-    <nav class="bottom-bar">
+    <!-- 3D Bottom Bar (3 Tabs only: Home, Trending, History) -->
+    <nav class="bottom-bar-3d">
       <button class="tab-btn active" data-page="home" type="button">
         <span style="font-size:18px;">🏠</span>
         <span data-i18n="navHome">Home</span>
@@ -917,13 +987,13 @@
     <aside class="drawer-panel">
       <div class="drawer-head">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="logo-3d" style="width:46px;height:46px;" data-logo-slot></div>
+          <div class="logo-stage" style="width:48px;height:48px;" data-logo-slot></div>
           <div>
             <div style="font-size:15px;font-weight:800;">DesireX88</div>
             <div style="font-size:11.5px;color:var(--muted);">Welcome Back!</div>
           </div>
         </div>
-        <button class="icon-btn" id="menuCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
+        <button class="icon-btn-3d" id="menuCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
       </div>
 
       <button class="drawer-item" data-go="home" type="button">🏠 <span data-i18n="navHome">Home</span></button>
@@ -936,35 +1006,32 @@
     </aside>
   </div>
 
-  <!-- Unlock Modal -->
+  <!-- 3D Unlock Modal -->
   <div class="modal-bg" id="unlockModalBg">
-    <div class="modal-box">
+    <div class="modal-box-3d">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <div class="brand-group" style="pointer-events:none;">
-          <div class="logo-3d" style="width:32px;height:32px;" data-logo-slot></div>
+          <div class="logo-stage" style="width:34px;height:34px;" data-logo-slot></div>
           <div class="brand-word" style="font-size:16px;">DesireX88</div>
         </div>
-        <button class="icon-btn" id="modalCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
+        <button class="icon-btn-3d" id="modalCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
       </div>
 
       <div class="modal-thumb-wrap">
         <img id="modalThumb" src="" alt="" />
-        <div class="lock-ring">🔒</div>
+        <div class="lock-ring-3d">🔒</div>
       </div>
 
       <div id="modalTitle" style="font-size:17px;font-weight:800;margin-bottom:4px;">Unlock This Video</div>
       <div id="modalDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Watch the full video by unlocking it</div>
 
-      <a id="modalUnlockLink" href="https://fastincomehub.blogspot.com" rel="noopener noreferrer" class="gold-btn" style="display:block;text-decoration:none;padding:12px 16px;font-size:14px;margin-bottom:10px;">▶ Unlock Now</a>
+      <a id="modalUnlockLink" href="https://fastincomehub.blogspot.com" rel="noopener noreferrer" class="btn-3d-gold" style="display:block;text-decoration:none;padding:12px 16px;font-size:14px;margin-bottom:10px;">▶ Unlock Now</a>
       <div id="modalViews" style="display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:12px;color:#e4e4e7;margin-bottom:6px;">👁 0 Views</div>
       <div style="font-size:11.5px;color:var(--muted);">✓ Safe • Secure • Free</div>
     </div>
   </div>
 
   <div class="toast" id="toastBox">Saved!</div>
-
-  <!-- Adsterra Popunder Ad Code -->
-  <script data-cfasync="false" src="https://afders.org/1/db95525f62c812ea780b893202a6f139"></script>
 
   <script>
     // রিপোজিটরিতে আপনার লোগো ছবি 'logo.png' নামে আপলোড করলে অটোমেটিক 3D গ্লোসহ বসে যাবে
@@ -984,7 +1051,7 @@
             <stop offset="100%" stop-color="#9e5e00"/>
           </linearGradient>
           <radialGradient id="pFlame" cx="50%" cy="65%" r="55%">
-            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.7"/>
+            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.72"/>
             <stop offset="65%" stop-color="#7e22ce" stop-opacity="0.35"/>
             <stop offset="100%" stop-color="#3b0764" stop-opacity="0"/>
           </radialGradient>
@@ -1014,7 +1081,6 @@
     const DEFAULT_BLOGGER_URL = "https://fastincomehub.blogspot.com";
     const AD_EVERY = 2;
 
-    // ম্যানুয়াল পোস্ট লিস্ট (টেলিগ্রাম বট থেকে posts.json আপডেট করলে অটোমেটিক যুক্ত হবে)
     let POSTS = [];
 
     let currentCat = "All";
@@ -1090,9 +1156,10 @@
       });
     }
 
+    // শুধু 320x50 ব্যানার অ্যাড স্লট
     function makeBannerSlot() {
       const wrap = document.createElement("div");
-      wrap.className = "ad-slot";
+      wrap.className = "ad-slot-3d";
 
       const cap = document.createElement("div");
       cap.className = "ad-caption";
@@ -1175,15 +1242,15 @@
     function createProGridCard(post) {
       const mainTag = (Array.isArray(post.tags) && post.tags.find(t => t.toLowerCase() !== "all")) || (post.tags && post.tags[0]) || "Video";
       const card = document.createElement("div");
-      card.className = "pro-grid-card";
+      card.className = "card-3d-grid";
       card.innerHTML = `
         <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
         <div class="card-gradient">
           <div class="top-pill-row">
             <span class="tag-pill">${mainTag}</span>
-            <span style="background:rgba(0,0,0,0.68);padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;">🔒</span>
+            <span style="background:rgba(0,0,0,0.72);padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;">🔒</span>
           </div>
-          <div class="center-play">▶</div>
+          <div class="center-play-3d">▶</div>
           <div class="card-bottom-info">
             <div class="card-title-overlay">${post.title || ""}</div>
             <div class="card-meta-line">
@@ -1203,7 +1270,7 @@
         .join("");
 
       const card = document.createElement("div");
-      card.className = "row-card";
+      card.className = "row-card-3d";
       card.innerHTML = `
         <div class="row-thumb">
           <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
@@ -1216,7 +1283,7 @@
             <span style="font-size:12px;color:#d4d4d8;font-weight:700;">👁 ${post.views || "0"}</span>
             <div style="display:flex;align-items:center;gap:6px;">
               <button class="unlock-chip-btn" type="button">🔒 Unlock Video</button>
-              ${withDelete ? `<button class="icon-btn del-item" type="button" style="width:30px;height:30px;font-size:13px;">🗑</button>` : ""}
+              ${withDelete ? `<button class="icon-btn-3d del-item" type="button" style="width:30px;height:30px;font-size:13px;">🗑</button>` : ""}
             </div>
           </div>
         </div>
@@ -1238,11 +1305,11 @@
 
     function drawEmpty(target, msg) {
       target.innerHTML = `
-        <div class="empty-card">
+        <div class="empty-card-3d">
           <div style="font-size:44px;color:var(--gold);margin-bottom:8px;">🎬</div>
           <div style="font-size:18px;font-weight:800;margin-bottom:6px;">No Videos Found!</div>
           <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">${msg}</div>
-          <button class="gold-btn" id="backHomeBtn" type="button">Go Back Home ▶</button>
+          <button class="btn-3d-gold" id="backHomeBtn" type="button">Go Back Home ▶</button>
         </div>
       `;
       target.querySelector("#backHomeBtn").addEventListener("click", () => goPage("home"));
@@ -1296,7 +1363,7 @@
 
       if (historyList.length === 0) {
         target.innerHTML = `
-          <div class="empty-card">
+          <div class="empty-card-3d">
             <div style="font-size:42px;color:var(--gold);margin-bottom:8px;">🕒</div>
             <div style="font-size:17px;font-weight:800;margin-bottom:4px;">No History Yet</div>
             <div style="font-size:13px;color:var(--muted);">Opened videos will show up here.</div>
