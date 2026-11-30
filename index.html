@@ -6,15 +6,15 @@
   <title>DesireX88</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050507;
-      --surface: #111116;
-      --surface-2: #181820;
+      --bg: #050508;
+      --surface: #111117;
+      --surface-2: #181822;
       --gold: #f5b400;
       --gold-bright: #ffd43b;
-      --gold-text: #140e00;
+      --gold-text: #140d00;
       --border: rgba(245, 180, 0, 0.32);
       --border-soft: rgba(255, 255, 255, 0.08);
       --text: #f5f5f7;
@@ -23,8 +23,8 @@
 
     body.amoled-mode {
       --bg: #000000;
-      --surface: #09090c;
-      --surface-2: #111116;
+      --surface: #09090d;
+      --surface-2: #121218;
     }
 
     * {
@@ -37,30 +37,30 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 5%, rgba(245, 180, 0, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(245, 180, 0, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 4%, rgba(245, 180, 0, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.10), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 76px;
     }
 
-    .app-wrap {
+    .app-shell {
       max-width: 460px;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
-      background: linear-gradient(180deg, rgba(14, 14, 19, 0.88) 0%, rgba(5, 5, 7, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(14, 14, 20, 0.9) 0%, rgba(5, 5, 8, 0.98) 100%);
     }
 
-    /* Top Bar */
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
       height: 60px;
       padding: 0 14px;
-      background: rgba(6, 6, 9, 0.95);
+      background: rgba(6, 6, 10, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
       display: flex;
@@ -68,12 +68,12 @@
       justify-content: space-between;
     }
 
-    .top-btn {
+    .icon-btn {
       width: 38px;
       height: 38px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      background: #14141a;
+      background: #14141c;
       color: #f4f4f6;
       font-size: 18px;
       display: grid;
@@ -81,53 +81,50 @@
       cursor: pointer;
     }
 
-    .brand-lockup {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       cursor: pointer;
       user-select: none;
     }
 
-    .brand-emblem {
-      width: 34px;
-      height: 34px;
+    .logo-badge {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle at 30% 30%, #ffd43b 0%, #c78600 100%);
-      padding: 2px;
       overflow: hidden;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 14px rgba(245, 180, 0, 0.35);
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 0 14px rgba(245, 180, 0, 0.4), 0 0 18px rgba(168, 85, 247, 0.25);
+      background: #120b18;
       flex-shrink: 0;
     }
 
-    .brand-emblem img {
+    .logo-badge img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
-      mix-blend-mode: multiply;
+      transform: scale(1.16);
+      display: block;
     }
 
-    .brand-script {
-      font-family: "Alex Brush", cursive;
-      font-size: 33px;
-      line-height: 1;
-      background: linear-gradient(180deg, #fff0a8 0%, #f5b400 55%, #b57900 100%);
+    .brand-word {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(180deg, #fff0a8 0%, #f5b400 55%, #b87800 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(245, 180, 0, 0.28));
     }
 
     /* Search */
-    .search-box-wrap {
+    .search-wrap {
       padding: 10px 14px 4px;
       display: none;
     }
 
-    .search-box-wrap.open {
+    .search-wrap.open {
       display: block;
     }
 
@@ -153,21 +150,13 @@
     }
 
     /* Hero Card */
-    .hero-banner {
+    .hero-card {
       border-radius: 20px;
-      overflow: hidden;
       border: 1.5px solid var(--border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 18px rgba(245, 180, 0, 0.14);
-      background: linear-gradient(135deg, #3a0b24 0%, #15121e 55%, #2e1805 100%);
-      min-height: 205px;
+      background: linear-gradient(135deg, #2d0b22 0%, #14111e 52%, #291705 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 180, 0, 0.14);
+      padding: 18px;
       margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-content {
-      width: 100%;
-      padding: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -175,51 +164,50 @@
     }
 
     .hero-kicker {
-      font-size: 14px;
+      font-size: 13px;
       color: #f3d27a;
       font-weight: 600;
       margin-bottom: 2px;
     }
 
-    .hero-heading {
-      font-family: "Alex Brush", cursive;
-      font-size: 40px;
-      line-height: 1;
+    .hero-title {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-size: 24px;
+      font-weight: 900;
       color: var(--gold-bright);
+      line-height: 1.15;
       margin-bottom: 6px;
-      text-shadow: 0 2px 14px rgba(245, 180, 0, 0.35);
     }
 
     .hero-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #e4e4e7;
       margin-bottom: 14px;
     }
 
-    .hero-emblem-large {
+    .hero-logo-ring {
       width: 92px;
       height: 92px;
       border-radius: 50%;
-      border: 2px solid var(--gold-bright);
-      background: radial-gradient(circle at 35% 30%, #ffe074 0%, #c88700 100%);
-      padding: 4px;
-      flex-shrink: 0;
-      box-shadow: 0 0 26px rgba(245, 180, 0, 0.35);
       overflow: hidden;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 24px rgba(245, 180, 0, 0.38), 0 0 26px rgba(168, 85, 247, 0.25);
+      background: #120b18;
+      flex-shrink: 0;
     }
 
-    .hero-emblem-large img {
+    .hero-logo-ring img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
-      mix-blend-mode: multiply;
+      transform: scale(1.16);
+      display: block;
     }
 
-    .gold-pill-btn {
+    .gold-btn {
       border: none;
       border-radius: 999px;
-      padding: 10px 20px;
+      padding: 10px 18px;
       background: linear-gradient(180deg, #ffd43b 0%, #f5b400 100%);
       color: var(--gold-text);
       font-size: 13px;
@@ -228,6 +216,7 @@
       box-shadow: 0 6px 18px rgba(245, 180, 0, 0.35);
     }
 
+    /* Section Bar */
     .section-bar {
       display: flex;
       align-items: center;
@@ -236,14 +225,14 @@
     }
 
     .section-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .see-all {
+    .see-all-btn {
       border: 1px solid var(--border);
       background: rgba(245, 180, 0, 0.08);
       color: var(--gold-bright);
@@ -254,34 +243,26 @@
       cursor: pointer;
     }
 
-    /* Professional 2-Column Poster Cards */
-    .poster-grid {
+    /* 2-Column Professional Grid (Reference Style) */
+    .grid-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 12px;
     }
 
-    .poster-card {
-      background: var(--surface);
-      border: 1.2px solid var(--border);
+    .pro-grid-card {
+      position: relative;
       border-radius: 16px;
       overflow: hidden;
+      border: 1.2px solid var(--border);
+      background: var(--surface);
+      aspect-ratio: 3 / 4.35;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
     }
 
-    .poster-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4.2;
-      background: var(--surface-2);
-      overflow: hidden;
-    }
-
-    .poster-media img {
+    .pro-grid-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -289,82 +270,76 @@
       transition: transform 0.35s ease;
     }
 
-    body.auto-preview .poster-card:hover .poster-media img {
+    body.auto-preview .pro-grid-card:hover img {
       transform: scale(1.05);
     }
 
-    .poster-media::after {
-      content: "";
+    .card-gradient {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 35%, rgba(5, 5, 8, 0.92) 100%);
-      pointer-events: none;
-    }
-
-    .play-circle {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      transform: translate(-50%, -50%);
-      z-index: 2;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(15, 15, 20, 0.72);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      color: #ffffff;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      backdrop-filter: blur(4px);
-    }
-
-    .poster-bottom-overlay {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 2;
+      background: linear-gradient(180deg, rgba(5, 5, 8, 0.08) 35%, rgba(5, 5, 8, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       padding: 10px;
     }
 
-    .poster-title {
+    .top-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      background: rgba(245, 180, 0, 0.92);
+      color: #140d00;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .center-play {
+      align-self: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(245, 180, 0, 0.22);
+      border: 1.5px solid var(--gold-bright);
+      backdrop-filter: blur(4px);
+      color: var(--gold-bright);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-bottom-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title-overlay {
       font-size: 13px;
       font-weight: 800;
       line-height: 1.3;
       color: #ffffff;
-      margin-bottom: 4px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .poster-meta {
+    .card-meta-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
       color: #d4d4d8;
       font-weight: 600;
-    }
-
-    .poster-unlock-bar {
-      padding: 8px;
-      background: #0d0d12;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .lock-btn {
-      width: 100%;
-      border: 1px solid rgba(245, 180, 0, 0.55);
-      background: rgba(245, 180, 0, 0.1);
-      color: var(--gold-bright);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     /* Filter Pills */
@@ -392,8 +367,8 @@
       border-color: transparent;
     }
 
-    /* History Row Card */
-    .history-card {
+    /* Trending / History Row Card */
+    .row-card {
       background: var(--surface);
       border: 1.2px solid var(--border);
       border-radius: 16px;
@@ -403,25 +378,86 @@
       align-items: center;
       margin-bottom: 12px;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
-    .history-thumb {
-      width: 78px;
-      height: 98px;
-      border-radius: 11px;
+    .row-thumb {
+      position: relative;
+      width: 96px;
+      height: 116px;
+      border-radius: 12px;
       overflow: hidden;
       flex-shrink: 0;
       background: var(--surface-2);
     }
 
-    .history-thumb img {
+    .row-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    /* Adsterra 320x50 Banner */
+    .row-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    .row-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tag-chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(245, 180, 0, 0.12);
+      border: 1px solid rgba(245, 180, 0, 0.25);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .unlock-chip-btn {
+      border: 1px solid rgba(245, 180, 0, 0.55);
+      background: rgba(245, 180, 0, 0.1);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Banner Ad Slot (320x50) */
     .ad-slot {
       background: var(--surface);
       border: 1px solid var(--border-soft);
@@ -503,7 +539,7 @@
 
     .toggle-pill.on::after {
       transform: translateX(20px);
-      background: #140e00;
+      background: #140d00;
     }
 
     .lang-btn {
@@ -545,6 +581,7 @@
       flex-shrink: 0;
     }
 
+    /* Empty State */
     .empty-card {
       background: var(--surface);
       border: 1.2px solid var(--border);
@@ -554,7 +591,7 @@
       margin: 12px 0;
     }
 
-    /* Bottom Bar (3 Tabs: Home, Trending, History) */
+    /* Bottom Bar (3 Tabs only: Home, Trending, History) */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -729,41 +766,39 @@
   </style>
 </head>
 <body>
-  <div class="app-wrap">
+  <div class="app-shell">
     <header class="topbar">
-      <button class="top-btn" id="menuOpenBtn" type="button" aria-label="Menu">☰</button>
-      <div class="brand-lockup" id="headerLogo">
-        <div class="brand-emblem">
+      <button class="icon-btn" id="menuOpenBtn" type="button" aria-label="Menu">☰</button>
+      <div class="brand-group" id="headerLogo">
+        <div class="logo-badge">
           <img class="site-logo-img" src="" alt="DesireX88 Logo" />
         </div>
-        <div class="brand-script">DesireX88</div>
+        <div class="brand-word">DesireX88</div>
       </div>
-      <button class="top-btn" id="searchOpenBtn" type="button" aria-label="Search">🔍</button>
+      <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search">🔍</button>
     </header>
 
-    <div class="search-box-wrap" id="searchBoxWrap">
+    <div class="search-wrap" id="searchBoxWrap">
       <input class="search-input" id="searchInput" type="text" placeholder="Search videos..." />
     </div>
 
     <!-- HOME -->
     <section class="page active" id="page-home">
-      <div class="hero-banner">
-        <div class="hero-content">
-          <div>
-            <div class="hero-kicker" data-i18n="welcome">Welcome to</div>
-            <div class="hero-heading">DesireX88</div>
-            <div class="hero-sub">Watch • Unlock • Enjoy</div>
-            <button class="gold-pill-btn" id="heroExploreBtn" type="button" data-i18n="exploreNow">Explore Now ▶</button>
-          </div>
-          <div class="hero-emblem-large">
-            <img class="site-logo-img" src="" alt="DesireX88" />
-          </div>
+      <div class="hero-card">
+        <div>
+          <div class="hero-kicker" data-i18n="welcome">Welcome to</div>
+          <div class="hero-title">DesireX88</div>
+          <div class="hero-sub">Watch • Unlock • Enjoy</div>
+          <button class="gold-btn" id="heroExploreBtn" type="button" data-i18n="exploreNow">Explore Now ▶</button>
+        </div>
+        <div class="hero-logo-ring">
+          <img class="site-logo-img" src="" alt="DesireX88 Emblem" />
         </div>
       </div>
 
       <div class="section-bar">
         <div class="section-title" data-i18n="trendingVideos">🔥 Trending Videos</div>
-        <button class="see-all" id="seeAllBtn" type="button" data-i18n="seeAll">See All &gt;</button>
+        <button class="see-all-btn" id="seeAllBtn" type="button" data-i18n="seeAll">See All &gt;</button>
       </div>
 
       <div id="homeFeed"></div>
@@ -792,7 +827,7 @@
         </div>
       </div>
       <div id="historyFeed"></div>
-      <button class="gold-pill-btn" id="clearHistoryBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:10px;" data-i18n="clearHistory">🗑 Clear History</button>
+      <button class="gold-btn" id="clearHistoryBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:10px;" data-i18n="clearHistory">🗑 Clear History</button>
     </section>
 
     <!-- SETTINGS & PRIVACY -->
@@ -822,7 +857,7 @@
           <div class="toggle-pill on" id="toggleNotify"></div>
         </div>
 
-        <button class="gold-pill-btn" id="saveSettingsBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:12px;" data-i18n="saveChanges">✓ Save Changes</button>
+        <button class="gold-btn" id="saveSettingsBtn" type="button" style="width:100%;padding:12px 16px;font-size:14px;margin-top:12px;" data-i18n="saveChanges">✓ Save Changes</button>
       </div>
 
       <div class="box-card" id="privacyBox">
@@ -834,7 +869,7 @@
         <div class="check-stack" style="margin:0 0 12px;">
           <div class="check-line"><div class="check-sq">✓</div><div>We do not share your data with third parties.</div></div>
           <div class="check-line"><div class="check-sq">✓</div><div>Your browsing activity is kept private and secure.</div></div>
-          <div class="check-line"><div class="check-sq">✓</div><div>You can contact us anytime via Telegram if needed.</div></div>
+          <div class="check-line"><div class="check-sq">✓</div><div>You can reach us anytime via Telegram if needed.</div></div>
         </div>
         <div style="text-align:center;border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--gold);">
           Last Updated: November 2026
@@ -842,7 +877,7 @@
       </div>
     </section>
 
-    <!-- Bottom Bar (3 Tabs only) -->
+    <!-- Bottom Bar (3 Tabs only: Home, Trending, History) -->
     <nav class="bottom-bar">
       <button class="tab-btn active" data-page="home" type="button">
         <span style="font-size:18px;">🏠</span>
@@ -864,7 +899,7 @@
     <aside class="drawer-panel">
       <div class="drawer-head">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="brand-emblem" style="width:42px;height:42px;">
+          <div class="logo-badge" style="width:42px;height:42px;">
             <img class="site-logo-img" src="" alt="DesireX88" />
           </div>
           <div>
@@ -872,7 +907,7 @@
             <div style="font-size:11.5px;color:var(--muted);">Welcome Back!</div>
           </div>
         </div>
-        <button class="top-btn" id="menuCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
+        <button class="icon-btn" id="menuCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
       </div>
 
       <button class="drawer-item" data-go="home" type="button">🏠 <span data-i18n="navHome">Home</span></button>
@@ -889,13 +924,13 @@
   <div class="modal-bg" id="unlockModalBg">
     <div class="modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <div class="brand-lockup" style="pointer-events:none;">
-          <div class="brand-emblem" style="width:28px;height:28px;">
+        <div class="brand-group" style="pointer-events:none;">
+          <div class="logo-badge" style="width:28px;height:28px;">
             <img class="site-logo-img" src="" alt="DesireX88" />
           </div>
-          <div class="brand-script" style="font-size:26px;">DesireX88</div>
+          <div class="brand-word" style="font-size:16px;">DesireX88</div>
         </div>
-        <button class="top-btn" id="modalCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
+        <button class="icon-btn" id="modalCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
       </div>
 
       <div class="modal-thumb-wrap">
@@ -906,7 +941,7 @@
       <div id="modalTitle" style="font-size:17px;font-weight:800;margin-bottom:4px;">Unlock This Video</div>
       <div id="modalDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Watch the full video by unlocking it</div>
 
-      <a id="modalUnlockLink" href="https://fastincomehub.blogspot.com" rel="noopener noreferrer" class="gold-pill-btn" style="display:block;text-decoration:none;padding:12px 16px;font-size:14px;margin-bottom:10px;">▶ Unlock Now</a>
+      <a id="modalUnlockLink" href="https://fastincomehub.blogspot.com" rel="noopener noreferrer" class="gold-btn" style="display:block;text-decoration:none;padding:12px 16px;font-size:14px;margin-bottom:10px;">▶ Unlock Now</a>
       <div id="modalViews" style="display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:12px;color:#e4e4e7;margin-bottom:6px;">👁 0 Views</div>
       <div style="font-size:11.5px;color:var(--muted);">✓ Safe • Secure • Free</div>
     </div>
@@ -914,31 +949,34 @@
 
   <div class="toast" id="toastBox">Saved!</div>
 
-  <!-- Popunder Ad Script -->
+  <!-- Adsterra Popunder Ad Code -->
   <script data-cfasync="false" src="https://afders.org/1/db95525f62c812ea780b893202a6f139"></script>
 
   <script>
-    const CUSTOM_LOGO_FILE = "logo.jpg";
-    const FALLBACK_SVG_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
+    // রিপোজিটরিতে আপনার লোগো ছবি 'logo.png' নামে আপলোড করলে অটোমেটিক বসে যাবে
+    const LOGO_FILE = "logo.png";
+    const FALLBACK_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="56" fill="#f5b400"/>
-        <path d="M60 22c-10 0-17 8-19 18-3 14-8 24-13 33 7 2 14 2 20-1 2 9 6 18 12 26 6-8 10-17 12-26 6 3 13 3 20 1-5-9-10-19-13-33-2-10-9-18-19-18zm0 12c5 0 9 5 9 11s-4 11-9 11-9-5-9-11 4-11 9-11z" fill="#1b0d14"/>
+        <circle cx="60" cy="60" r="56" fill="#230b2e"/>
+        <circle cx="60" cy="64" r="38" fill="#f5b400"/>
+        <path d="M60 36c-8 0-14 6-16 14-2 11-6 19-10 26 6 2 11 2 16-1 2 7 5 14 10 20 5-6 8-13 10-20 5 3 10 3 16 1-4-7-8-15-10-26-2-8-8-14-16-14zm0 9c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z" fill="#180a1f"/>
+        <path d="M32 34l8 12 20-14 20 14 8-12-6 20H38l-6-20z" fill="#ffd43b"/>
       </svg>
     `);
 
     document.querySelectorAll(".site-logo-img").forEach(img => {
-      img.src = CUSTOM_LOGO_FILE;
+      img.src = LOGO_FILE;
       img.onerror = () => {
         img.onerror = null;
-        img.src = FALLBACK_SVG_LOGO;
+        img.src = FALLBACK_LOGO;
       };
     });
 
     const DEFAULT_BLOGGER_URL = "https://fastincomehub.blogspot.com";
     const AD_EVERY = 2;
 
-    // শুরুতে একদম খালি রাখা হয়েছে — আপনি পোস্ট যোগ করলে (বা টেলিগ্রাম বট দিয়ে পাঠালে) যুক্ত হবে
-    const POSTS = [];
+    // ম্যানুয়াল পোস্ট লিস্ট (টেলিগ্রাম বট থেকে posts.json আপডেট করলে অটোমেটিক যুক্ত হবে)
+    let POSTS = [];
 
     let currentCat = "All";
     let searchTerm = "";
@@ -1095,42 +1133,52 @@
       });
     }
 
-    function createPosterCard(post) {
+    function createProGridCard(post) {
+      const mainTag = (Array.isArray(post.tags) && post.tags.find(t => t.toLowerCase() !== "all")) || (post.tags && post.tags[0]) || "Video";
       const card = document.createElement("div");
-      card.className = "poster-card";
+      card.className = "pro-grid-card";
       card.innerHTML = `
-        <div class="poster-media">
-          <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
-          <div class="play-circle">▶</div>
-          <div class="poster-bottom-overlay">
-            <div class="poster-title">${post.title || ""}</div>
-            <div class="poster-meta">
-              <span>${(Array.isArray(post.tags) && post.tags[0]) ? post.tags[0] : "Video"}</span>
+        <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
+        <div class="card-gradient">
+          <div class="top-pill-row">
+            <span class="tag-pill">${mainTag}</span>
+            <span style="background:rgba(0,0,0,0.68);padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;">🔒</span>
+          </div>
+          <div class="center-play">▶</div>
+          <div class="card-bottom-info">
+            <div class="card-title-overlay">${post.title || ""}</div>
+            <div class="card-meta-line">
               <span>👁 ${post.views || "0"}</span>
+              <span style="color:var(--gold-bright);">Unlock &gt;</span>
             </div>
           </div>
-        </div>
-        <div class="poster-unlock-bar">
-          <button class="lock-btn" type="button">🔒 Unlock Video</button>
         </div>
       `;
       card.addEventListener("click", () => openUnlock(post));
       return card;
     }
 
-    function createHistoryCard(post) {
+    function createRowCard(post, withDelete = false) {
+      const tagsHtml = (Array.isArray(post.tags) ? post.tags : (post.category ? [post.category] : []))
+        .map(t => `<span class="mini-tag">${t}</span>`)
+        .join("");
+
       const card = document.createElement("div");
-      card.className = "history-card";
+      card.className = "row-card";
       card.innerHTML = `
-        <div class="history-thumb">
+        <div class="row-thumb">
           <img src="${post.image || ""}" alt="${post.title || ""}" loading="lazy" />
         </div>
-        <div style="flex:1;min-width:0;">
-          <div style="font-size:13.5px;font-weight:700;margin-bottom:4px;">${post.title || ""}</div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">👁 ${post.views || "0"}</div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button class="lock-btn" type="button" style="width:auto;padding:5px 12px;">🔒 Unlock Video</button>
-            <button class="top-btn del-item" type="button" style="width:28px;height:28px;font-size:12px;">🗑</button>
+        <div class="row-info">
+          <div class="row-title">${post.title || ""}</div>
+          ${post.desc ? `<div class="row-desc">${post.desc}</div>` : ""}
+          ${tagsHtml ? `<div class="tag-chips">${tagsHtml}</div>` : ""}
+          <div class="row-bottom">
+            <span style="font-size:12px;color:#d4d4d8;font-weight:700;">👁 ${post.views || "0"}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="unlock-chip-btn" type="button">🔒 Unlock Video</button>
+              ${withDelete ? `<button class="icon-btn del-item" type="button" style="width:30px;height:30px;font-size:13px;">🗑</button>` : ""}
+            </div>
           </div>
         </div>
       `;
@@ -1138,12 +1186,14 @@
         if (e.target.closest(".del-item")) return;
         openUnlock(post);
       });
-      card.querySelector(".del-item").addEventListener("click", (e) => {
-        e.stopPropagation();
-        historyList = historyList.filter(x => x.title !== post.title);
-        localStorage.setItem("dx88_history", JSON.stringify(historyList));
-        drawHistory();
-      });
+      if (withDelete) {
+        card.querySelector(".del-item").addEventListener("click", (e) => {
+          e.stopPropagation();
+          historyList = historyList.filter(x => x.title !== post.title);
+          localStorage.setItem("dx88_history", JSON.stringify(historyList));
+          drawHistory();
+        });
+      }
       return card;
     }
 
@@ -1153,14 +1203,17 @@
           <div style="font-size:44px;color:var(--gold);margin-bottom:8px;">🎬</div>
           <div style="font-size:18px;font-weight:800;margin-bottom:6px;">No Videos Found!</div>
           <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">${msg}</div>
-          <button class="gold-pill-btn" id="backHomeBtn" type="button">Go Back Home ▶</button>
+          <button class="gold-btn" id="backHomeBtn" type="button">Go Back Home ▶</button>
         </div>
       `;
       target.querySelector("#backHomeBtn").addEventListener("click", () => goPage("home"));
     }
 
-    function renderPairsWithAds(target, items) {
+    function drawHome() {
+      const target = document.getElementById("homeFeed");
+      const items = filteredItems(false);
       target.innerHTML = "";
+
       if (items.length === 0) {
         drawEmpty(target, "No posts added yet. Add posts to show them here.");
         return;
@@ -1168,24 +1221,34 @@
 
       for (let i = 0; i < items.length; i += 2) {
         const pair = items.slice(i, i + 2);
-        const grid = document.createElement("div");
-        grid.className = "poster-grid";
-        pair.forEach(p => grid.appendChild(createPosterCard(p)));
-        target.appendChild(grid);
+        const row = document.createElement("div");
+        row.className = "grid-pair";
+        pair.forEach(p => row.appendChild(createProGridCard(p)));
+        target.appendChild(row);
 
-        const totalShown = i + pair.length;
-        if (AD_EVERY > 0 && totalShown % AD_EVERY === 0) {
+        const count = i + pair.length;
+        if (AD_EVERY > 0 && count % AD_EVERY === 0) {
           target.appendChild(makeBannerSlot());
         }
       }
     }
 
-    function drawHome() {
-      renderPairsWithAds(document.getElementById("homeFeed"), filteredItems(false));
-    }
-
     function drawTrending() {
-      renderPairsWithAds(document.getElementById("trendingFeed"), filteredItems(true));
+      const target = document.getElementById("trendingFeed");
+      const items = filteredItems(true);
+      target.innerHTML = "";
+
+      if (items.length === 0) {
+        drawEmpty(target, "No videos under this tag yet. Try another tag.");
+        return;
+      }
+
+      items.forEach((p, idx) => {
+        target.appendChild(createRowCard(p, false));
+        if (AD_EVERY > 0 && (idx + 1) % AD_EVERY === 0) {
+          target.appendChild(makeBannerSlot());
+        }
+      });
     }
 
     function drawHistory() {
@@ -1203,7 +1266,7 @@
         return;
       }
 
-      historyList.forEach(item => target.appendChild(createHistoryCard(item)));
+      historyList.forEach(item => target.appendChild(createRowCard(item, true)));
     }
 
     function goPage(name) {
@@ -1316,10 +1379,25 @@
       if (e.target === document.getElementById("unlockModalBg")) closeUnlock();
     });
 
+    // টেলিগ্রাম বট থেকে posts.json আপডেট হলে অটোমেটিক লাইভ ফিডে আসবে
+    async function loadTelegramBotPosts() {
+      try {
+        const res = await fetch(`./posts.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const botData = await res.json();
+        if (Array.isArray(botData) && botData.length > 0) {
+          POSTS = botData;
+          drawHome();
+          drawTrending();
+        }
+      } catch (_) {}
+    }
+
     applySettings();
     drawHome();
     drawTrending();
     drawHistory();
+    loadTelegramBotPosts();
   </script>
 </body>
 </html>
