@@ -15,7 +15,7 @@
       --gold: #f5b400;
       --gold-bright: #ffd43b;
       --gold-text: #140d00;
-      --border: rgba(245, 180, 0, 0.32);
+      --border: rgba(245, 180, 0, 0.34);
       --border-soft: rgba(255, 255, 255, 0.08);
       --text: #f5f5f7;
       --muted: #a1a1aa;
@@ -38,7 +38,7 @@
     body {
       background:
         radial-gradient(circle at 50% 4%, rgba(245, 180, 0, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.10), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.12), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -58,7 +58,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      height: 60px;
+      height: 62px;
       padding: 0 14px;
       background: rgba(6, 6, 10, 0.95);
       backdrop-filter: blur(12px);
@@ -89,33 +89,69 @@
       user-select: none;
     }
 
-    .logo-badge {
-      width: 38px;
-      height: 38px;
+    /* 3D Glowing Logo Container */
+    .logo-3d {
+      position: relative;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      overflow: hidden;
-      border: 1.5px solid var(--gold-bright);
-      box-shadow: 0 0 14px rgba(245, 180, 0, 0.4), 0 0 18px rgba(168, 85, 247, 0.25);
-      background: #120b18;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
+      animation: logoFloat 3.2s ease-in-out infinite;
     }
 
-    .logo-badge img {
+    .logo-3d::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 212, 59, 0.55) 0%, rgba(168, 85, 247, 0.45) 58%, transparent 75%);
+      filter: blur(7px);
+      animation: pulseGlow 2.4s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    .logo-3d img,
+    .logo-3d svg {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transform: scale(1.16);
-      display: block;
+      object-fit: contain;
+      border-radius: 50%;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 8px rgba(255, 212, 59, 0.65)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.5));
+    }
+
+    .logo-3d-hero {
+      width: 106px;
+      height: 106px;
+    }
+
+    .logo-3d-hero::before {
+      inset: -7px;
+      filter: blur(11px);
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.72; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.06); }
     }
 
     .brand-word {
       font-family: "Cinzel Decorative", Georgia, serif;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: 0.5px;
-      background: linear-gradient(180deg, #fff0a8 0%, #f5b400 55%, #b87800 100%);
+      background: linear-gradient(180deg, #fff3b0 0%, #ffd43b 45%, #e59a00 85%, #fff0a8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(245, 180, 0, 0.35));
     }
 
     /* Search */
@@ -153,8 +189,10 @@
     .hero-card {
       border-radius: 20px;
       border: 1.5px solid var(--border);
-      background: linear-gradient(135deg, #2d0b22 0%, #14111e 52%, #291705 100%);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 180, 0, 0.14);
+      background:
+        radial-gradient(circle at 82% 50%, rgba(168, 85, 247, 0.16), transparent 48%),
+        linear-gradient(135deg, #2b0a21 0%, #14111e 52%, #291705 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 180, 0, 0.15);
       padding: 18px;
       margin-bottom: 18px;
       display: flex;
@@ -174,9 +212,12 @@
       font-family: "Cinzel Decorative", Georgia, serif;
       font-size: 24px;
       font-weight: 900;
-      color: var(--gold-bright);
+      background: linear-gradient(180deg, #fff3b0 0%, #ffd43b 55%, #e59a00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       line-height: 1.15;
       margin-bottom: 6px;
+      filter: drop-shadow(0 2px 10px rgba(245, 180, 0, 0.35));
     }
 
     .hero-sub {
@@ -185,35 +226,16 @@
       margin-bottom: 14px;
     }
 
-    .hero-logo-ring {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--gold-bright);
-      box-shadow: 0 0 24px rgba(245, 180, 0, 0.38), 0 0 26px rgba(168, 85, 247, 0.25);
-      background: #120b18;
-      flex-shrink: 0;
-    }
-
-    .hero-logo-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.16);
-      display: block;
-    }
-
     .gold-btn {
       border: none;
       border-radius: 999px;
       padding: 10px 18px;
-      background: linear-gradient(180deg, #ffd43b 0%, #f5b400 100%);
+      background: linear-gradient(180deg, #ffe066 0%, #f5b400 100%);
       color: var(--gold-text);
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(245, 180, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(245, 180, 0, 0.38);
     }
 
     /* Section Bar */
@@ -243,7 +265,7 @@
       cursor: pointer;
     }
 
-    /* 2-Column Professional Grid (Reference Style) */
+    /* 2-Column Grid */
     .grid-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -367,7 +389,7 @@
       border-color: transparent;
     }
 
-    /* Trending / History Row Card */
+    /* Row Card */
     .row-card {
       background: var(--surface);
       border: 1.2px solid var(--border);
@@ -770,9 +792,7 @@
     <header class="topbar">
       <button class="icon-btn" id="menuOpenBtn" type="button" aria-label="Menu">☰</button>
       <div class="brand-group" id="headerLogo">
-        <div class="logo-badge">
-          <img class="site-logo-img" src="" alt="DesireX88 Logo" />
-        </div>
+        <div class="logo-3d" data-logo-slot></div>
         <div class="brand-word">DesireX88</div>
       </div>
       <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search">🔍</button>
@@ -791,9 +811,7 @@
           <div class="hero-sub">Watch • Unlock • Enjoy</div>
           <button class="gold-btn" id="heroExploreBtn" type="button" data-i18n="exploreNow">Explore Now ▶</button>
         </div>
-        <div class="hero-logo-ring">
-          <img class="site-logo-img" src="" alt="DesireX88 Emblem" />
-        </div>
+        <div class="logo-3d logo-3d-hero" data-logo-slot></div>
       </div>
 
       <div class="section-bar">
@@ -899,9 +917,7 @@
     <aside class="drawer-panel">
       <div class="drawer-head">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="logo-badge" style="width:42px;height:42px;">
-            <img class="site-logo-img" src="" alt="DesireX88" />
-          </div>
+          <div class="logo-3d" style="width:46px;height:46px;" data-logo-slot></div>
           <div>
             <div style="font-size:15px;font-weight:800;">DesireX88</div>
             <div style="font-size:11.5px;color:var(--muted);">Welcome Back!</div>
@@ -925,9 +941,7 @@
     <div class="modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <div class="brand-group" style="pointer-events:none;">
-          <div class="logo-badge" style="width:28px;height:28px;">
-            <img class="site-logo-img" src="" alt="DesireX88" />
-          </div>
+          <div class="logo-3d" style="width:32px;height:32px;" data-logo-slot></div>
           <div class="brand-word" style="font-size:16px;">DesireX88</div>
         </div>
         <button class="icon-btn" id="modalCloseBtn" type="button" style="width:32px;height:32px;font-size:14px;">✕</button>
@@ -953,23 +967,48 @@
   <script data-cfasync="false" src="https://afders.org/1/db95525f62c812ea780b893202a6f139"></script>
 
   <script>
-    // রিপোজিটরিতে আপনার লোগো ছবি 'logo.png' নামে আপলোড করলে অটোমেটিক বসে যাবে
+    // রিপোজিটরিতে আপনার লোগো ছবি 'logo.png' নামে আপলোড করলে অটোমেটিক 3D গ্লোসহ বসে যাবে
     const LOGO_FILE = "logo.png";
-    const FALLBACK_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="56" fill="#230b2e"/>
-        <circle cx="60" cy="64" r="38" fill="#f5b400"/>
-        <path d="M60 36c-8 0-14 6-16 14-2 11-6 19-10 26 6 2 11 2 16-1 2 7 5 14 10 20 5-6 8-13 10-20 5 3 10 3 16 1-4-7-8-15-10-26-2-8-8-14-16-14zm0 9c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z" fill="#180a1f"/>
-        <path d="M32 34l8 12 20-14 20 14 8-12-6 20H38l-6-20z" fill="#ffd43b"/>
+    const FALLBACK_3D_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+        <defs>
+          <radialGradient id="gCoin" cx="38%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#fff6b8"/>
+            <stop offset="45%" stop-color="#ffd43b"/>
+            <stop offset="85%" stop-color="#d98a00"/>
+            <stop offset="100%" stop-color="#8c5000"/>
+          </radialGradient>
+          <linearGradient id="gCrown" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff2a6"/>
+            <stop offset="50%" stop-color="#f5b400"/>
+            <stop offset="100%" stop-color="#9e5e00"/>
+          </linearGradient>
+          <radialGradient id="pFlame" cx="50%" cy="65%" r="55%">
+            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.7"/>
+            <stop offset="65%" stop-color="#7e22ce" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#3b0764" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="76" r="64" fill="url(#pFlame)"/>
+        <ellipse cx="70" cy="82" rx="58" ry="20" transform="rotate(-18 70 82)" fill="none" stroke="#ffd43b" stroke-width="3.2" opacity="0.85"/>
+        <circle cx="70" cy="78" r="42" fill="url(#gCoin)" stroke="#fff099" stroke-width="2.5"/>
+        <path d="M70 50c-9 0-16 7-18 17-2 12-7 21-12 29 7 2 13 2 19-1 2 8 6 16 11 23 5-7 9-15 11-23 6 3 12 3 19 1-5-8-10-17-12-29-2-10-9-17-18-17zm0 11c5 0 8 4 8 10s-3 10-8 10-8-4-8-10 3-10 8-10z" fill="#170a1f"/>
+        <path d="M36 44l10 15 24-17 24 17 10-15-8 24H44l-8-24z" fill="url(#gCrown)" stroke="#fff3b0" stroke-width="1.5"/>
+        <polygon points="70,35 75,42 70,49 65,42" fill="#ef4444"/>
+        <circle cx="48" cy="43" r="3" fill="#ef4444"/>
+        <circle cx="92" cy="43" r="3" fill="#ef4444"/>
       </svg>
-    `);
+    `;
 
-    document.querySelectorAll(".site-logo-img").forEach(img => {
-      img.src = LOGO_FILE;
-      img.onerror = () => {
-        img.onerror = null;
-        img.src = FALLBACK_LOGO;
+    document.querySelectorAll("[data-logo-slot]").forEach(slot => {
+      slot.innerHTML = FALLBACK_3D_SVG;
+      const img = new Image();
+      img.alt = "DesireX88";
+      img.onload = () => {
+        slot.innerHTML = "";
+        slot.appendChild(img);
       };
+      img.src = `${LOGO_FILE}?v=${Date.now()}`;
     });
 
     const DEFAULT_BLOGGER_URL = "https://fastincomehub.blogspot.com";
@@ -1379,7 +1418,6 @@
       if (e.target === document.getElementById("unlockModalBg")) closeUnlock();
     });
 
-    // টেলিগ্রাম বট থেকে posts.json আপডেট হলে অটোমেটিক লাইভ ফিডে আসবে
     async function loadTelegramBotPosts() {
       try {
         const res = await fetch(`./posts.json?v=${Date.now()}`, { cache: "no-store" });
